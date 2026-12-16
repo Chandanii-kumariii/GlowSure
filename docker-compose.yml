@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: glowsure
+      POSTGRES_PASSWORD: glowsure_dev_password
+      POSTGRES_DB: glowsure
+    ports:
+      - "5432:5432"
+    volumes:
+      - glowsure_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glowsure -d glowsure"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://glowsure:glowsure_dev_password@postgres:5432/glowsure?schema=public
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: change-me-in-production-min-32-chars
+      GLOWSURE_HMAC_SECRET: change-me-hmac-secret-in-production
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    command: >
+      sh -c "npx prisma db push && npx tsx prisma/seed.ts && npm run start"
+
+volumes:
+  glowsure_pgdata:

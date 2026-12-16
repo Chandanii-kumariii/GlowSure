@@ -1,0 +1,304 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+enum UserRole {
+  BRAND
+  ADMIN
+}
+
+enum BrandStatus {
+  VERIFIED
+  PENDING
+  REJECTED
+  SUSPENDED
+}
+
+enum BatchStatus {
+  ACTIVE
+  RECALLED
+  QUARANTINED
+}
+
+enum CodeStatus {
+  UNUSED
+  ACTIVATED
+  FLAGGED
+}
+
+enum ScanResult {
+  GENUINE
+  SUSPICIOUS
+  INVALID
+  RECALLED
+}
+
+enum ReportIssueType {
+  fake_qr
+  broken_seal
+  texture_odor_mismatch
+  expired_relabelled
+  suspicious_price
+  other
+}
+
+enum ReportStatus {
+  NEW
+  INVESTIGATING
+  CONFIRMED_FAKE
+  DISMISSED
+}
+
+model Brand {
+  id                 String      @id @default(cuid())
+  slug               String      @unique
+  name               String
+  tagline            String
+  headquarters       String
+  cdscoLicense       String      @map("cdsco_license")
+  bisCertified       Boolean     @default(true) @map("bis_certified")
+  website            String
+  supportEmail       String      @map("support_email")
+  authorizedChannels String[]    @map("authorized_channels")
+  verifiedStatus     BrandStatus @default(PENDING) @map("verified_status")
+  createdAt          DateTime    @default(now()) @map("created_at")
+  updatedAt          DateTime    @updatedAt @map("updated_at")
+
+  users    User[]
+  products Product[]
+  batches  Batch[]
+  codes    Code[]
+  reports  FakeReport[]
+
+  @@index([verifiedStatus])
+  @@map("brands")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String
+  passwordHash  String?   @map("password_hash")
+  role          UserRole  @default(BRAND)
+  brandId       String?   @map("brand_id")
+  image         String?
+  emailVerified DateTime? @map("email_verified")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  brand     Brand?     @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  accounts  Account[]
+  sessions  Session[]
+  auditLogs AuditLog[]
+
+  @@index([brandId])
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  brandId         String   @map("brand_id")
+  name            String
+  sku             String   @unique
+  category        String
+  volumeMl        String   @map("volume_ml")
+  mrpInr          Int      @map("mrp_inr")
+  countryOfOrigin String   @map("country_of_origin")
+  cdscoRegNo      String   @map("cdsco_reg_no")
+  keyIngredients  String[] @map("key_ingredients")
+  skinTypes       String   @map("skin_types")
+  shelfLifeMonths Int      @map("shelf_life_months")
+  imageUrl        String?  @map("image_url")
+  imageAccent     String   @map("image_accent")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  brand   Brand   @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  batches Batch[]
+  codes   Code[]
+
+  @@index([brandId])
+  @@map("products")
+}
+
+model Batch {
+  id                    String      @id @default(cuid())
+  productId             String      @map("product_id")
+  brandId               String      @map("brand_id")
+  batchCode             String      @unique @map("batch_code")
+  mfgDate               String      @map("mfg_date")
+  expiryDate            String      @map("expiry_date")
+  mrpInr                Int         @map("mrp_inr")
+  manufacturingFacility String      @map("manufacturing_facility")
+  coaLabName            String      @map("coa_lab_name")
+  coaStatus             String      @default("passed") @map("coa_status")
+  coaSummary            String      @map("coa_summary")
+  status                BatchStatus @default(ACTIVE)
+  recallReason          String?     @map("recall_reason")
+  totalUnits            Int         @default(0) @map("total_units")
+  createdAt             DateTime    @default(now()) @map("created_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  brand   Brand   @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  codes   Code[]
+
+  @@index([batchCode])
+  @@index([brandId])
+  @@index([productId])
+  @@map("batches")
+}
+
+model Code {
+  id                String     @id @default(cuid())
+  serial            String     @unique
+  batchId           String     @map("batch_id")
+  productId         String     @map("product_id")
+  brandId           String     @map("brand_id")
+  hmacSig           String     @map("hmac_sig")
+  tamperPin         String     @map("tamper_pin")
+  channelAllocation String     @map("channel_allocation")
+  status            CodeStatus @default(UNUSED)
+  scanCount         Int        @default(0) @map("scan_count")
+  firstScannedAt    DateTime?  @map("first_scanned_at")
+  lastScannedAt     DateTime?  @map("last_scanned_at")
+  claimedByLabel    String?    @map("claimed_by_label")
+  claimedAt         DateTime?  @map("claimed_at")
+  createdAt         DateTime   @default(now()) @map("created_at")
+
+  batch   Batch        @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  product Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  brand   Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  scans   Scan[]
+  reports FakeReport[]
+
+  @@index([serial])
+  @@index([batchId])
+  @@index([brandId])
+  @@index([status])
+  @@map("codes")
+}
+
+model Scan {
+  id            String     @id @default(cuid())
+  codeId        String?    @map("code_id")
+  scannedSerial String     @map("scanned_serial")
+  scannedAt     DateTime   @default(now()) @map("scanned_at")
+  ipHash        String     @map("ip_hash")
+  city          String
+  state         String     @default("India")
+  userAgent     String     @map("user_agent")
+  result        ScanResult
+
+  code Code? @relation(fields: [codeId], references: [id], onDelete: SetNull)
+
+  @@index([codeId])
+  @@index([scannedSerial])
+  @@index([ipHash, scannedAt])
+  @@map("scans")
+}
+
+model FakeReport {
+  id              String          @id @default(cuid())
+  caseNumber      String          @unique @map("case_number")
+  brandId         String?         @map("brand_id")
+  codeId          String?         @map("code_id")
+  reportedSerial  String?         @map("reported_serial")
+  batchCode       String?         @map("batch_code")
+  productName     String          @map("product_name")
+  platform        String
+  sellerName      String          @map("seller_name")
+  city            String
+  pincode         String
+  issueType       ReportIssueType @map("issue_type")
+  description     String
+  photoUrl        String?         @map("photo_url")
+  reporterContact String?         @map("reporter_contact")
+  status          ReportStatus    @default(NEW)
+  adminNotes      String?         @map("admin_notes")
+  brandNotifiedAt DateTime?       @map("brand_notified_at")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  brand Brand? @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  code  Code?  @relation(fields: [codeId], references: [id], onDelete: SetNull)
+
+  @@index([brandId])
+  @@index([codeId])
+  @@index([status])
+  @@map("fake_reports")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String   @map("actor_user_id")
+  actorEmail  String   @map("actor_email")
+  action      String
+  targetType  String   @map("target_type")
+  targetId    String   @map("target_id")
+  details     String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([actorUserId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model DemoRequest {
+  id           String   @id @default(cuid())
+  brandName    String   @map("brand_name")
+  contactName  String   @map("contact_name")
+  email        String
+  phone        String?
+  monthlyUnits String   @map("monthly_units")
+  message      String?
+  status       String   @default("NEW")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("demo_requests")
+}

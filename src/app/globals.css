@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --brand-purple: #6f3fa5;
+  --brand-purple-hover: #5b318b;
+  --brand-lavender: #a98acb;
+  --bg-lavender: #f3eff8;
+  --surface-white: #ffffff;
+  --text-main: #201a25;
+  --text-secondary: #6f6875;
+  --border-lavender: #e7e0ee;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-white);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+  font-family: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+  letter-spacing: -0.015em;
+}
