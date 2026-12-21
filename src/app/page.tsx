@@ -8,6 +8,8 @@ export default async function HomePage() {
   let unitCount = 0;
   let scanCount = 0;
   let recallCount = 0;
+  let batchRuleCount = 0;
+  let sellerCount = 0;
   let activeRecall: {
     batchCode: string;
     recallReason: string | null;
@@ -26,11 +28,13 @@ export default async function HomePage() {
   }> = [];
 
   try {
-    const [bCount, uCount, sCount, rCount, recalls, products] = await Promise.all([
+    const [bCount, uCount, sCount, rCount, rulesCount, sellersTotal, recalls, products] = await Promise.all([
       prisma.brand.count({ where: { verifiedStatus: "VERIFIED" } }),
       prisma.code.count(),
       prisma.scan.count(),
       prisma.batch.count({ where: { status: "RECALLED" } }),
+      prisma.brandBatchRule.count({ where: { isActive: true } }),
+      prisma.seller.count(),
       prisma.batch.findMany({
         where: { status: "RECALLED" },
         take: 1,
@@ -59,6 +63,8 @@ export default async function HomePage() {
     unitCount = uCount;
     scanCount = sCount;
     recallCount = rCount;
+    batchRuleCount = rulesCount;
+    sellerCount = sellersTotal;
     if (recalls[0]) {
       activeRecall = {
         batchCode: recalls[0].batchCode,
@@ -83,7 +89,7 @@ export default async function HomePage() {
 
   return (
     <LandingClient
-      stats={{ brandCount, unitCount, scanCount, recallCount }}
+      stats={{ brandCount, unitCount, scanCount, recallCount, batchRuleCount, sellerCount }}
       activeRecall={activeRecall}
       showcaseProducts={showcaseProducts}
     />

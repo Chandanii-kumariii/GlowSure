@@ -45,6 +45,8 @@ interface LandingClientProps {
     unitCount: number;
     scanCount: number;
     recallCount: number;
+    batchRuleCount?: number;
+    sellerCount?: number;
   };
   activeRecall: {
     batchCode: string;
@@ -158,37 +160,52 @@ export function LandingClient({
                 {t.hero.subtitle}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="#verify-box"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#6F3FA5] hover:bg-[#5B318B] text-white text-sm font-semibold shadow-sm hover:shadow transition-all duration-200"
-                >
-                  Verify Your Bottle <ArrowRight className="w-4 h-4" />
-                </a>
                 <Link
-                  href="/brands"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-white/80 border border-[#E7E0EE] text-[#201A25] text-sm font-semibold transition-all duration-200"
+                  href="/check-link"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#6F3FA5] hover:bg-[#5B318B] text-white text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all duration-200"
                 >
-                  Explore Verified Brands
+                  {t.hero.checkLinkBtn} <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/delivery-check"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-[#F3EFF8] border-2 border-[#6F3FA5]/35 text-[#201A25] text-sm sm:text-base font-semibold transition-all duration-200"
+                >
+                  {t.hero.deliveryBtn}
+                </Link>
+                <Link
+                  href="/check"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-[#F3EFF8] border border-[#E7E0EE] text-[#6F3FA5] text-sm sm:text-base font-semibold transition-all duration-200"
+                >
+                  {t.hero.checkBatchBtn}
+                </Link>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#6F6875]">
+                <Link href="/sellers" className="font-semibold text-[#6F3FA5] hover:underline">
+                  {t.hero.checkSellerBtn} →
+                </Link>
+                <span>·</span>
+                <Link href="/report" className="font-semibold text-[#6F3FA5] hover:underline">
+                  {t.hero.reportBtn} →
                 </Link>
               </div>
 
               <div className="grid grid-cols-3 gap-4 pt-4 max-w-md border-t border-[#E7E0EE]">
                 <div className="flex flex-col items-start gap-1">
-                  <ShieldCheck className="w-5 h-5 text-[#6F3FA5]" />
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#201A25]">
-                    Sealed Units
-                  </span>
-                </div>
-                <div className="flex flex-col items-start gap-1">
                   <Clock className="w-5 h-5 text-[#6F3FA5]" />
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#201A25]">
-                    Freshness Check
+                    Batch &amp; Expiry
                   </span>
                 </div>
                 <div className="flex flex-col items-start gap-1">
                   <Store className="w-5 h-5 text-[#6F3FA5]" />
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#201A25]">
-                    Any Platform
+                    Seller Risk Score
+                  </span>
+                </div>
+                <div className="flex flex-col items-start gap-1">
+                  <ShieldCheck className="w-5 h-5 text-[#6F3FA5]" />
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#201A25]">
+                    No Login Needed
                   </span>
                 </div>
               </div>
@@ -240,8 +257,10 @@ export function LandingClient({
               </div>
               <div>
                 <div className="text-xs font-medium text-[#6F6875]">{t.stats.unitsTitle}</div>
-                <div className="text-2xl font-bold text-[#201A25] mt-0.5">{stats.unitCount}</div>
-                <div className="text-xs text-[#6F3FA5] mt-0.5">Unique tamper-proof codes</div>
+                <div className="text-2xl font-bold text-[#201A25] mt-0.5">
+                  {stats.batchRuleCount ?? 8}
+                </div>
+                <div className="text-xs text-[#6F3FA5] mt-0.5">Plus manual expiry calculator</div>
               </div>
             </div>
             <div className="bg-white rounded-2xl border border-[#E7E0EE] p-5 shadow-xs flex items-start gap-3.5">
@@ -251,7 +270,7 @@ export function LandingClient({
               <div>
                 <div className="text-xs font-medium text-[#6F6875]">{t.stats.scansTitle}</div>
                 <div className="text-2xl font-bold text-[#201A25] mt-0.5">{stats.scanCount}</div>
-                <div className="text-xs text-[#6F6875] mt-0.5">Live duplicate-scan alerts</div>
+                <div className="text-xs text-[#6F6875] mt-0.5">Live QR &amp; batch checks</div>
               </div>
             </div>
             <div className="bg-white rounded-2xl border border-[#E7E0EE] p-5 shadow-xs flex items-start gap-3.5">
@@ -260,8 +279,10 @@ export function LandingClient({
               </div>
               <div>
                 <div className="text-xs font-medium text-[#6F6875]">{t.stats.brandsTitle}</div>
-                <div className="text-2xl font-bold text-[#6F3FA5] mt-0.5">{stats.brandCount}</div>
-                <div className="text-xs text-[#6F6875] mt-0.5">CDSCO &amp; BIS verified</div>
+                <div className="text-2xl font-bold text-[#6F3FA5] mt-0.5">
+                  {stats.sellerCount ?? 5}
+                </div>
+                <div className="text-xs text-[#6F6875] mt-0.5">Amazon, Nykaa, Flipkart &amp; Meesho</div>
               </div>
             </div>
           </div>

@@ -55,6 +55,16 @@ enum ReportStatus {
   DISMISSED
 }
 
+enum BatchDecodeStrategy {
+  PREFIX2_YYMM
+  PREFIX2_MMYY
+  PREFIX2_YYMMDD
+  YYYYMMDD_PREFIX
+  LOREAL_GROUP_6
+  YEAR_MONTH_LETTER
+  PREFIX2_YY_MONTHLETTER
+}
+
 model Brand {
   id                 String      @id @default(cuid())
   slug               String      @unique
@@ -70,11 +80,12 @@ model Brand {
   createdAt          DateTime    @default(now()) @map("created_at")
   updatedAt          DateTime    @updatedAt @map("updated_at")
 
-  users    User[]
-  products Product[]
-  batches  Batch[]
-  codes    Code[]
-  reports  FakeReport[]
+  users      User[]
+  products   Product[]
+  batches    Batch[]
+  codes      Code[]
+  reports    FakeReport[]
+  batchRules BrandBatchRule[]
 
   @@index([verifiedStatus])
   @@map("brands")
@@ -245,31 +256,109 @@ model FakeReport {
   id              String          @id @default(cuid())
   caseNumber      String          @unique @map("case_number")
   brandId         String?         @map("brand_id")
+  brandName       String?         @map("brand_name")
+  sellerId        String?         @map("seller_id")
   codeId          String?         @map("code_id")
   reportedSerial  String?         @map("reported_serial")
   batchCode       String?         @map("batch_code")
   productName     String          @map("product_name")
   platform        String
   sellerName      String          @map("seller_name")
-  city            String
-  pincode         String
+  city            String          @default("")
+  pincode         String          @default("")
   issueType       ReportIssueType @map("issue_type")
+  issueTags       String[]        @default([]) @map("issue_tags")
   description     String
   photoUrl        String?         @map("photo_url")
+  photoUrls       String[]        @default([]) @map("photo_urls")
   reporterContact String?         @map("reporter_contact")
+  reporterIpHash  String?         @map("reporter_ip_hash")
   status          ReportStatus    @default(NEW)
   adminNotes      String?         @map("admin_notes")
   brandNotifiedAt DateTime?       @map("brand_notified_at")
   createdAt       DateTime        @default(now()) @map("created_at")
   updatedAt       DateTime        @updatedAt @map("updated_at")
 
-  brand Brand? @relation(fields: [brandId], references: [id], onDelete: SetNull)
-  code  Code?  @relation(fields: [codeId], references: [id], onDelete: SetNull)
+  brand  Brand?  @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  seller Seller? @relation(fields: [sellerId], references: [id], onDelete: SetNull)
+  code   Code?   @relation(fields: [codeId], references: [id], onDelete: SetNull)
 
   @@index([brandId])
+  @@index([sellerId])
   @@index([codeId])
   @@index([status])
+  @@index([reporterIpHash, createdAt])
   @@map("fake_reports")
+}
+
+model BrandBatchRule {
+  id              String              @id @default(cuid())
+  brandSlug       String              @unique @map("brand_slug")
+  brandName       String              @map("brand_name")
+  brandId         String?             @map("brand_id")
+  patternRegex    String              @map("pattern_regex")
+  decodeStrategy  BatchDecodeStrategy @map("decode_strategy")
+  formatExample   String              @map("format_example")
+  decodeNotes     String              @map("decode_notes")
+  shelfLifeMonths Int                 @default(24) @map("shelf_life_months")
+  paoMonths       Int                 @default(6) @map("pao_months")
+  isSampleData    Boolean             @default(true) @map("is_sample_data")
+  isActive        Boolean             @default(true) @map("is_active")
+  createdAt       DateTime            @default(now()) @map("created_at")
+  updatedAt       DateTime            @updatedAt @map("updated_at")
+
+  brand Brand? @relation(fields: [brandId], references: [id], onDelete: SetNull)
+
+  @@index([isActive])
+  @@map("brand_batch_rules")
+}
+
+model BatchCheckLog {
+  id           String   @id @default(cuid())
+  brandSlug    String   @map("brand_slug")
+  batchCode    String   @map("batch_code")
+  resultStatus String   @map("result_status")
+  ipHash       String   @map("ip_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([brandSlug])
+  @@index([createdAt])
+  @@map("batch_check_logs")
+}
+
+model Seller {
+  id             String   @id @default(cuid())
+  name           String
+  normalizedName String   @map("normalized_name")
+  platform       String
+  url            String?
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  reviews SellerReview[]
+  reports FakeReport[]
+
+  @@unique([normalizedName, platform])
+  @@index([platform])
+  @@index([normalizedName])
+  @@map("sellers")
+}
+
+model SellerReview {
+  id         String   @id @default(cuid())
+  sellerId   String   @map("seller_id")
+  rating     Int
+  isPositive Boolean  @default(true) @map("is_positive")
+  comment    String
+  ipHash     String   @map("ip_hash")
+  status     String   @default("PUBLISHED")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  seller Seller @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+
+  @@index([sellerId])
+  @@index([ipHash, sellerId, createdAt])
+  @@map("seller_reviews")
 }
 
 model AuditLog {

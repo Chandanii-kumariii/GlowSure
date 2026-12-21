@@ -12,9 +12,8 @@ const prisma = new PrismaClient();
 async function main() {
   const existingBrands = await prisma.brand.count();
   if (existingBrands > 0) {
-    console.log("Database already seeded. Skipping.");
-    return;
-  }
+    console.log("Phase 1 core data already seeded. Checking Phase 2 consumer data...");
+  } else {
 
   await prisma.brand.createMany({
     data: [
@@ -451,7 +450,368 @@ async function main() {
     },
   });
 
-  console.log(`Seeded GlowSure PostgreSQL database with ${codeRows.length} sample codes.`);
+  console.log(`Seeded GlowSure Phase 1 data with ${codeRows.length} sample codes.`);
+  }
+
+  // Phase 2: 8 sample BrandBatchRules (clearly marked as sample data — verify before launch)
+  const existingBatchRules = await prisma.brandBatchRule.count();
+  if (existingBatchRules === 0) {
+    await prisma.brandBatchRule.createMany({
+      data: [
+        {
+          id: "rule_minimalist",
+          brandSlug: "minimalist",
+          brandName: "Minimalist",
+          patternRegex: "^[A-Z]{2}(\\d{2})(0[1-9]|1[0-2])[A-Z0-9]{1,5}$",
+          decodeStrategy: "PREFIX2_YYMM",
+          formatExample: "MN2508A1",
+          decodeNotes: "Sample data, verify before launch. 2-letter prefix + YY + MM + lot suffix (e.g. MN2508A1 = Aug 2025).",
+          shelfLifeMonths: 24,
+          paoMonths: 6,
+          isSampleData: true,
+          isActive: true,
+        },
+        {
+          id: "rule_the_ordinary",
+          brandSlug: "the-ordinary",
+          brandName: "The Ordinary",
+          patternRegex: "^([1-9])([A-HJ-M])(\\d{1,3})$",
+          decodeStrategy: "YEAR_MONTH_LETTER",
+          formatExample: "5D12",
+          decodeNotes: "Sample data, verify before launch. 1-digit year + month letter A-M skipping I + batch digits (e.g. 5D12 = Apr 2025).",
+          shelfLifeMonths: 36,
+          paoMonths: 12,
+          isSampleData: true,
+          isActive: true,
+        },
+        {
+          id: "rule_cerave",
+          brandSlug: "cerave",
+          brandName: "CeraVe",
+          patternRegex: "^[A-Z0-9]{2}([A-Z])([1-9OND])(\\d{2})$",
+          decodeStrategy: "LOREAL_GROUP_6",
+          formatExample: "28Y401",
+          decodeNotes: "Sample data, verify before launch. 6-char L'Oreal group lot code where 3rd char is year (X=2023, Y=2024, Z=2025, A=2026) and 4th char is month (1-9, O, N, D).",
+          shelfLifeMonths: 36,
+          paoMonths: 12,
+          isSampleData: true,
+          isActive: true,
+        },
+        {
+          id: "rule_lrp",
+          brandSlug: "la-roche-posay",
+          brandName: "La Roche-Posay",
+          patternRegex: "^[A-Z0-9]{2}([A-Z])([1-9OND])(\\d{2})$",
+          decodeStrategy: "LOREAL_GROUP_6",
+          formatExample: "54Y802",
+          decodeNotes: "Sample data, verify before launch. 6-char lot code where 3rd char encodes year and 4th char encodes month (e.g. 54Y802 = Aug 2024).",
+          shelfLifeMonths: 36,
+          paoMonths: 12,
+          isSampleData: true,
+          isActive: true,
+        },
+        {
+          id: "rule_cosrx",
+          brandSlug: "cosrx",
+          brandName: "COSRX",
+          patternRegex: "^(20\\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])[A-Z0-9]{0,5}$",
+          decodeStrategy: "YYYYMMDD_PREFIX",
+          formatExample: "20250412A",
+          decodeNotes: "Sample data, verify before launch. YYYYMMDD manufacturing date prefix followed by optional batch character.",
+          shelfLifeMonths: 36,
+          paoMonths: 12,
+          isSampleData: true,
+          isActive: true,
+        },
+        {
+          id: "rule_cetaphil",
+          brandSlug: "cetaphil",
+          brandName: "Cetaphil",
+          patternRegex: "^[A-Z]{2}(\\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])[A-Z0-9]*$",
+          decodeStrategy: "PREFIX2_YYMMDD",
+          formatExample: "CP241122",
+          decodeNotes: "Sample data, verify before launch. 2-letter prefix + YYMMDD date (e.g. CP241122 = Nov 22, 2024).",
+          shelfLifeMonths: 36,
+          paoMonths: 12,
+          isSampleData: true,
+          isActive: true,
+        },
+        {
+          id: "rule_plum",
+          brandSlug: "plum",
+          brandName: "Plum Goodness",
+          patternRegex: "^[A-Z]{2}(0[1-9]|1[0-2])(\\d{2})[A-Z0-9]{1,5}$",
+          decodeStrategy: "PREFIX2_MMYY",
+          formatExample: "PL0925B3",
+          decodeNotes: "Sample data, verify before launch. 2-letter prefix + MM + YY + lot suffix (e.g. PL0925B3 = Sep 2025).",
+          shelfLifeMonths: 24,
+          paoMonths: 6,
+          isSampleData: true,
+          isActive: true,
+        },
+        {
+          id: "rule_dot_and_key",
+          brandSlug: "dot-and-key",
+          brandName: "Dot & Key",
+          patternRegex: "^[A-Z]{2}(\\d{2})([A-HJ-M])(\\d{1,3})$",
+          decodeStrategy: "PREFIX2_YY_MONTHLETTER",
+          formatExample: "DK25J14",
+          decodeNotes: "Sample data, verify before launch. 2-letter prefix + YY + month letter A-M skipping I + sequence (e.g. DK25J14 = Sep 2025).",
+          shelfLifeMonths: 24,
+          paoMonths: 6,
+          isSampleData: true,
+          isActive: true,
+        },
+      ],
+    });
+    console.log("Seeded 8 sample BrandBatchRule entries.");
+  }
+
+  // Phase 2: Sellers, Reviews & Multi-reporter Community Fake Reports
+  const existingSellers = await prisma.seller.count();
+  if (existingSellers === 0) {
+    await prisma.seller.createMany({
+      data: [
+        {
+          id: "seller_nykaa_official",
+          name: "Nykaa E-Retail Official",
+          normalizedName: "nykaa e-retail official",
+          platform: "Nykaa",
+          url: "https://www.nykaa.com",
+        },
+        {
+          id: "seller_rk_world",
+          name: "RK World Infocom Pvt Ltd",
+          normalizedName: "rk world infocom pvt ltd",
+          platform: "Amazon",
+          url: "https://www.amazon.in",
+        },
+        {
+          id: "seller_beautybazaar",
+          name: "BeautyBazaar_Wholesale",
+          normalizedName: "beautybazaar_wholesale",
+          platform: "Flipkart",
+          url: "https://www.flipkart.com",
+        },
+        {
+          id: "seller_meesho_dealhub",
+          name: "GlowKart DealHub",
+          normalizedName: "glowkart dealhub",
+          platform: "Meesho",
+          url: "https://www.meesho.com",
+        },
+        {
+          id: "seller_freshglow_chemist",
+          name: "FreshGlow Chemist",
+          normalizedName: "freshglow chemist",
+          platform: "Other",
+          url: null,
+        },
+      ],
+    });
+
+    await prisma.sellerReview.createMany({
+      data: [
+        {
+          sellerId: "seller_nykaa_official",
+          rating: 5,
+          isPositive: true,
+          comment: "Fresh Minimalist batch delivered with intact outer shrink wrap and crisp font printing.",
+          ipHash: hashIpAddress("49.37.10.1"),
+          createdAt: new Date("2026-12-01T10:00:00.000Z"),
+        },
+        {
+          sellerId: "seller_nykaa_official",
+          rating: 5,
+          isPositive: true,
+          comment: "CeraVe cleanser batch decoded to 2026 manufacturing, pump seal was untouched.",
+          ipHash: hashIpAddress("49.37.10.2"),
+          createdAt: new Date("2026-12-08T10:00:00.000Z"),
+        },
+        {
+          sellerId: "seller_nykaa_official",
+          rating: 4,
+          isPositive: true,
+          comment: "Good packaging, invoice matched brand importer details.",
+          ipHash: hashIpAddress("49.37.10.3"),
+          createdAt: new Date("2026-12-12T10:00:00.000Z"),
+        },
+        {
+          sellerId: "seller_rk_world",
+          rating: 5,
+          isPositive: true,
+          comment: "Sealed COSRX Snail Mucin, batch code matched manufacturing date on box.",
+          ipHash: hashIpAddress("103.21.58.101"),
+          createdAt: new Date("2026-12-03T10:00:00.000Z"),
+        },
+        {
+          sellerId: "seller_rk_world",
+          rating: 4,
+          isPositive: true,
+          comment: "Packaging clean and quick delivery; outer barcode unscratched.",
+          ipHash: hashIpAddress("103.21.58.102"),
+          createdAt: new Date("2026-12-09T10:00:00.000Z"),
+        },
+        {
+          sellerId: "seller_rk_world",
+          rating: 5,
+          isPositive: true,
+          comment: "Checked batch on GlowSure and seal looked clean.",
+          ipHash: hashIpAddress("103.21.58.103"),
+          createdAt: new Date("2026-12-14T10:00:00.000Z"),
+        },
+        {
+          sellerId: "seller_beautybazaar",
+          rating: 2,
+          isPositive: false,
+          comment: "Serum smelled overly perfumed and batch stamp smudged easily.",
+          ipHash: hashIpAddress("117.211.90.10"),
+          createdAt: new Date("2026-12-04T10:00:00.000Z"),
+        },
+        {
+          sellerId: "seller_freshglow_chemist",
+          rating: 4,
+          isPositive: true,
+          comment: "Local store bill provided, only 1 review so far.",
+          ipHash: hashIpAddress("122.172.88.50"),
+          createdAt: new Date("2026-12-10T10:00:00.000Z"),
+        },
+      ],
+    });
+
+    await prisma.fakeReport.createMany({
+      data: [
+        {
+          id: "rpt_phase2_1",
+          caseNumber: "RPT-IN-2026-5011",
+          brandName: "The Ordinary",
+          sellerId: "seller_meesho_dealhub",
+          batchCode: "BADBATCH99",
+          productName: "Niacinamide 10% + Zinc 1% 30ml",
+          platform: "Meesho",
+          sellerName: "GlowKart DealHub",
+          city: "Lucknow",
+          pincode: "226001",
+          issueType: "texture_odor_mismatch",
+          issueTags: ["packaging", "smell", "texture"],
+          description: "Watery consistency with strong floral scent unlike usual formula; spelling errors on back label.",
+          photoUrls: [],
+          reporterIpHash: hashIpAddress("157.49.12.11"),
+          status: "CONFIRMED_FAKE",
+          adminNotes: "Multiple independent buyer reports confirmed counterfeit font and watery texture.",
+          createdAt: new Date("2026-12-02T10:00:00.000Z"),
+        },
+        {
+          id: "rpt_phase2_2",
+          caseNumber: "RPT-IN-2026-5012",
+          brandName: "The Ordinary",
+          sellerId: "seller_meesho_dealhub",
+          batchCode: "99Z0",
+          productName: "Glycolic Acid 7% Toning Solution",
+          platform: "Meesho",
+          sellerName: "GlowKart DealHub",
+          city: "Jaipur",
+          pincode: "302001",
+          issueType: "broken_seal",
+          issueTags: ["seal_broken", "packaging", "smell"],
+          description: "No inner seal under cap and batch code does not match standard format.",
+          photoUrls: [],
+          reporterIpHash: hashIpAddress("223.185.11.21"),
+          status: "CONFIRMED_FAKE",
+          adminNotes: "Confirmed non-standard batch format + tampered nozzle seal.",
+          createdAt: new Date("2026-12-07T10:00:00.000Z"),
+        },
+        {
+          id: "rpt_phase2_3",
+          caseNumber: "RPT-IN-2026-5013",
+          brandName: "CeraVe",
+          sellerId: "seller_meesho_dealhub",
+          batchCode: "28X000",
+          productName: "Moisturising Cream 340g",
+          platform: "Meesho",
+          sellerName: "GlowKart DealHub",
+          city: "Patna",
+          pincode: "800001",
+          issueType: "expired_relabelled",
+          issueTags: ["expired", "packaging"],
+          description: "White sticker placed over original expiry stamp; cream separated into oil and paste.",
+          photoUrls: [],
+          reporterIpHash: hashIpAddress("106.193.44.31"),
+          status: "CONFIRMED_FAKE",
+          adminNotes: "Confirmed over-stickering and separated emulsion.",
+          createdAt: new Date("2026-12-11T10:00:00.000Z"),
+        },
+        {
+          id: "rpt_phase2_4",
+          caseNumber: "RPT-IN-2026-5021",
+          brandName: "Minimalist",
+          sellerId: "seller_beautybazaar",
+          batchCode: "MN2301ZZ",
+          productName: "Salicylic Acid 2% Face Serum",
+          platform: "Flipkart",
+          sellerName: "BeautyBazaar_Wholesale",
+          city: "Ahmedabad",
+          pincode: "380009",
+          issueType: "broken_seal",
+          issueTags: ["seal_broken", "packaging"],
+          description: "Carton foil seal was sliced open and re-taped with clear cellophane.",
+          photoUrls: [],
+          reporterIpHash: hashIpAddress("117.211.90.41"),
+          status: "CONFIRMED_FAKE",
+          adminNotes: "Confirmed tampered carton seal.",
+          createdAt: new Date("2026-12-06T10:00:00.000Z"),
+        },
+        {
+          id: "rpt_phase2_5",
+          caseNumber: "RPT-IN-2026-5022",
+          brandName: "COSRX",
+          sellerId: "seller_beautybazaar",
+          batchCode: "20230101X",
+          productName: "Advanced Snail 96 Mucin Power Essence",
+          platform: "Flipkart",
+          sellerName: "BeautyBazaar_Wholesale",
+          city: "Pune",
+          pincode: "411001",
+          issueType: "texture_odor_mismatch",
+          issueTags: ["texture", "smell"],
+          description: "Mucus texture is completely missing; feels like thin glycerin water with alcohol smell.",
+          photoUrls: [],
+          reporterIpHash: hashIpAddress("49.36.120.42"),
+          status: "CONFIRMED_FAKE",
+          adminNotes: "Second independent confirmed counterfeit report for this seller.",
+          createdAt: new Date("2026-12-13T10:00:00.000Z"),
+        },
+        {
+          id: "rpt_phase2_6",
+          caseNumber: "RPT-IN-2026-5031",
+          brandName: "Minimalist",
+          sellerId: "seller_nykaa_official",
+          batchCode: "MN2508A1",
+          productName: "Niacinamide 10% Face Serum",
+          platform: "Nykaa",
+          sellerName: "Nykaa E-Retail Official",
+          city: "Bengaluru",
+          pincode: "560001",
+          issueType: "other",
+          issueTags: ["other"],
+          description: "Box corner dented in courier transit; batch decoded fine after review.",
+          photoUrls: [],
+          reporterIpHash: hashIpAddress("103.55.10.99"),
+          status: "DISMISSED",
+          adminNotes: "Outer transit dent only; batch format and invoice verified consistent.",
+          createdAt: new Date("2026-12-09T10:00:00.000Z"),
+        },
+      ],
+    });
+
+    // Link existing Phase 1 Flipkart report rpt_2 to seller_beautybazaar if present
+    await prisma.fakeReport.updateMany({
+      where: { id: "rpt_2", sellerId: null },
+      data: { sellerId: "seller_beautybazaar", brandName: "Solis Derma India" },
+    });
+
+    console.log("Seeded 5 sellers, reviews, and Phase 2 community reports.");
+  }
 }
 
 main()

@@ -2,22 +2,31 @@ export type Locale = "en" | "hi";
 
 export const TRANSLATIONS = {
   en: {
-    brandTagline: "India Trust Layer",
+    brandTagline: "Consumer Skincare Check",
     topBanner:
-      "Independent Trust Layer for Indian Skincare · Works across Nykaa, Amazon, Flipkart, Tira, Purplle & Offline Stores",
+      "Check Any Skincare Before or After Buying · Batch Decoder, Seller Trust Scores & Community Alerts",
     nav: {
       home: "Home",
-      verify: "Manual Verify",
-      brands: "Verified Brands",
+      checkLink: "Link / Seller",
+      delivery: "Delivery Check",
+      check: "Batch Check",
+      sellers: "Sellers",
       report: "Report Fake",
-      dashboard: "Brand Dashboard",
+      verify: "Brand QR",
+      brands: "Brands",
+      dashboard: "Brand Portal",
       admin: "Admin",
     },
     hero: {
-      pill: "Instant Skincare Authenticity Check",
-      title: "Scan karo, asli pehchano.",
+      pill: "No Brand Sign-Up Needed · Works for Any Pack",
+      title: "Skincare kharidne se pehle ya baad mein, 10 second mein check karo.",
       subtitle:
-        "Bought skincare from Nykaa, Amazon, Flipkart, Meesho, or a local store? Scan the bottle's QR code to check if it's genuine, fresh, and safe to use.",
+        "Check a product link & seller before paying, run a 60-second inspection after delivery arrives, or decode printed batch codes & expiry dates.",
+      checkLinkBtn: "Check product link / seller",
+      deliveryBtn: "Post-delivery check",
+      checkBatchBtn: "Check batch code",
+      checkSellerBtn: "Browse sellers",
+      reportBtn: "Report suspicious product",
       placeholder: "Enter bottle code (e.g. GS-SOL-309114-9C4D) or paste QR link",
       scanBtn: "Scan QR",
       verifyBtn: "Verify Now",
@@ -25,30 +34,32 @@ export const TRANSLATIONS = {
     },
     stats: {
       counterfeitRateTitle: "Counterfeit Risk Online",
-      counterfeitRateDesc: "Nearly 1 in 4 online beauty buyers have received fake, tampered, or expired skincare.",
-      unitsTitle: "Protected Bottles",
+      counterfeitRateDesc:
+        "Nearly 1 in 4 online beauty buyers have received fake, tampered, or expired skincare.",
+      unitsTitle: "Supported Batch Rules",
       scansTitle: "Total Checks Done",
-      brandsTitle: "Verified Brands",
+      brandsTitle: "Tracked Sellers",
     },
     howItWorks: {
-      heading: "How GlowSure Protects Your Skin in 4 Simple Steps",
-      subheading: "We're not a shopping site — we're an independent check that works on products bought anywhere.",
+      heading: "How GlowSure Helps You Shop Safely in 4 Steps",
+      subheading:
+        "Independent consumer checks — works even when the skincare brand is not partnered with us.",
       steps: [
         {
-          title: "1. Brands Seal Each Bottle",
-          desc: "Every genuine bottle gets its own unique, tamper-proof QR code straight from the brand.",
+          title: "1. Decode the Batch Code",
+          desc: "Type the batch code stamped on your serum, cream, or sunscreen to check format consistency and estimated expiry.",
         },
         {
-          title: "2. You Scan or Type the Code",
-          desc: "Scan the QR with your phone camera, or type the printed bottle code by hand if the sticker is scratched.",
+          title: "2. Check the Seller Before Ordering",
+          desc: "Search Amazon, Nykaa, Flipkart, or Meesho sellers to see moderated counterfeit reports and community reviews.",
         },
         {
-          title: "3. Check Freshness & Expiry",
-          desc: "Instantly see if the bottle is genuine, when it was made, how many months are left, and lab test results.",
+          title: "3. Scan Brand QR Seals (Optional)",
+          desc: "If a partner brand prints a GlowSure QR seal on the carton, scan it for unit-level verification.",
         },
         {
-          title: "4. Spot Copies & Report Fakes",
-          desc: "If counterfeiters copy one QR onto fake bottles, we warn you right away so you can report the seller.",
+          title: "4. Warn Other Buyers",
+          desc: "Upload photos of broken seals, odd smells, or over-stickered expiry dates so our moderators can alert the community.",
         },
       ],
     },
@@ -60,10 +71,54 @@ export const TRANSLATIONS = {
       invalid_signature: "INVALID OR FAKE",
       not_found: "INVALID OR FAKE",
     },
-    verifyPage: {
-      title: "Verify Skincare & Cosmetics Manually",
+    checkPage: {
+      pill: "Consumer Batch Decoder · Free & Public",
+      title: "Check Skincare Batch Code & Expiry",
       subtitle:
-        "QR sticker scratched or damaged? Type the 12-character Base32 code or GS- serial printed on the pack.",
+        "Pick the brand and type the batch code stamped on your bottle or box. Works without brand login.",
+      disclaimer:
+        "Guidance only — this is not proof of authenticity. Counterfeiters can copy real batch codes onto fake packs; also inspect seller reputation and packaging.",
+      brandLabel: "Select or search brand",
+      brandSearchPlaceholder: "Search brand (e.g. Minimalist, CeraVe, COSRX...)",
+      batchLabel: "Batch / Lot Code",
+      batchPlaceholder: "e.g. MN2508A1, 28Y401, 20250412A",
+      optionalDates: "Optional: compare with date printed on pack",
+      mfgLabel: "Printed Mfg Date (optional)",
+      expLabel: "Printed Expiry Date (optional)",
+      photoLabel: "Pack photo (optional)",
+      checkBtn: "Check Batch Code",
+      checkingBtn: "Checking...",
+      calcTab: "Fallback Expiry Calculator",
+      calcTitle: "Don't see your brand? Calculate Expiry Manually",
+      calcSubtitle:
+        "Enter the manufacturing date printed on the bottle plus its shelf life or PAO (months after opening).",
+      calcMfg: "Manufacturing Date",
+      calcShelf: "Unopened Shelf Life (months)",
+      calcPao: "PAO after opening (months, optional)",
+      calcOpened: "Date Opened (optional)",
+      calcBtn: "Calculate Expiry & Freshness",
+      statuses: {
+        LOOKS_CONSISTENT: "FORMAT LOOKS CONSISTENT",
+        EXPIRED: "MAY BE EXPIRED",
+        FORMAT_MISMATCH: "FORMAT MISMATCH — BE CAREFUL",
+        UNKNOWN_BRAND_OR_FORMAT: "UNKNOWN BRAND OR FORMAT",
+      },
+    },
+    sellersPage: {
+      pill: "Marketplace Seller Risk Lookup",
+      title: "Check a Skincare Seller Before Buying",
+      subtitle:
+        "Search sellers on Amazon, Nykaa, Flipkart, Meesho, or local stores. Only moderated, confirmed reports affect risk scores.",
+      searchPlaceholder: "Search seller name (e.g. RK World, GlowKart DealHub, BeautyBazaar...)",
+      addSellerTitle: "Seller not listed yet? Add them to check & track",
+      notEnoughData: "Not enough data",
+      communityNotice:
+        "Reported by community — trust scores reflect moderated community reports & reviews, not a legal verdict.",
+    },
+    verifyPage: {
+      title: "Verify Brand-Sealed Skincare QR Manually",
+      subtitle:
+        "Got a GlowSure QR sticker that is scratched? Type the 12-character Base32 code or GS- serial printed on the pack.",
       reportSuspicious: "Report suspicious product",
       mfgDate: "Manufacturing Date",
       expiryDate: "Expiry Date",
@@ -74,58 +129,71 @@ export const TRANSLATIONS = {
     reportPage: {
       title: "Report Counterfeit or Tampered Skincare",
       subtitle:
-        "Flag unauthorized sellers, cloned QR labels, or expired over-stickered skincare anywhere in India.",
-      submitBtn: "Submit Counterfeit Report",
+        "Warn other Indian shoppers about broken seals, strange smell/texture, or over-stickered expiry dates. Up to 3 photos allowed.",
+      submitBtn: "Submit Community Report",
+      communityBanner:
+        "All public listings below are 'reported by community' and are not proven legal facts. Moderators review every case before it affects seller scores.",
     },
   },
   hi: {
-    brandTagline: "भारत ट्रस्ट लेयर",
+    brandTagline: "ग्राहक स्किनकेयर जांच",
     topBanner:
-      "भारतीय स्किनकेयर के लिए स्वतंत्र ट्रस्ट लेयर · Nykaa, Amazon, Flipkart, Tira, Purplle और लोकल दुकानों पर काम करता है",
+      "खरीदने से पहले या बाद में स्किनकेयर जांचें · बैच कोड डिकोडर, सेलर ट्रस्ट स्कोर और कम्युनिटी अलर्ट",
     nav: {
       home: "होम",
-      verify: "कोड जांचें",
-      brands: "सत्यापित ब्रांड",
+      checkLink: "लिंक / सेलर",
+      delivery: "डिलीवरी जांच",
+      check: "बैच जांच",
+      sellers: "सेलर्स",
       report: "नकली रिपोर्ट",
-      dashboard: "ब्रांड डैशबोर्ड",
+      verify: "ब्रांड QR",
+      brands: "ब्रांड्स",
+      dashboard: "ब्रांड पोर्टल",
       admin: "एडमिन",
     },
     hero: {
-      pill: "भारत के लिए यूनिट-लेवल स्किनकेयर ऑथेंटिकेशन",
-      title: "स्कैन करो, असली पहचानो।",
+      pill: "बिना ब्रांड लॉगिन के किसी भी पैक की जांच करें",
+      title: "Skincare kharidne se pehle ya baad mein, 10 second mein check karo.",
       subtitle:
-        "Nykaa, Amazon, Flipkart, Meesho या लोकल दुकान से स्किनकेयर खरीदा है? बॉटल का QR स्कैन करें और तुरंत असली-नकली, निर्माण तिथि, एक्सपायरी और स्कैन हिस्ट्री जांचें।",
+        "भुगतान करने से पहले प्रोडक्ट लिंक और सेलर जांचें, डिलीवरी आने के बाद पैकिंग व सील चेक करें, या बॉटल का बैच कोड व एक्सपायरी देखें।",
+      checkLinkBtn: "प्रोडक्ट लिंक / सेलर जांचें",
+      deliveryBtn: "डिलीवरी के बाद जांच",
+      checkBatchBtn: "बैच कोड जांचें",
+      checkSellerBtn: "सभी सेलर्स देखें",
+      reportBtn: "संदिग्ध प्रोडक्ट रिपोर्ट करें",
       placeholder: "यूनिट कोड डालें (जैसे GS-SOL-309114-9C4D) या QR लिंक पेस्ट करें",
       scanBtn: "QR स्कैन करें",
       verifyBtn: "अभी जांचें",
       verifying: "जांच हो रही है...",
     },
     stats: {
-      counterfeitRateTitle: "नकली और ग्रे-मार्केट जोखिम",
-      counterfeitRateDesc: "ऑनलाइन ब्यूटी खरीदारों में से लगभग 4 में से 1 को संदिग्ध या बदली हुई एक्सपायरी वाले उत्पाद मिले हैं।",
-      unitsTitle: "रजिस्टर्ड QR यूनिट्स",
-      scansTitle: "सत्यापित स्कैन",
-      brandsTitle: "सत्यापित ब्रांड्स",
+      counterfeitRateTitle: "ऑनलाइन नकली जोखिम",
+      counterfeitRateDesc:
+        "ऑनलाइन ब्यूटी खरीदारों में से लगभग 4 में से 1 को संदिग्ध या बदली हुई एक्सपायरी वाले उत्पाद मिले हैं।",
+      unitsTitle: "सपोर्टेड बैच नियम",
+      scansTitle: "कुल जांचें",
+      brandsTitle: "ट्रैक किए गए सेलर",
     },
     howItWorks: {
-      heading: "4 आसान स्टेप्स में GlowSure आपकी त्वचा की सुरक्षा कैसे करता है",
-      subheading: "हम कोई मार्केटप्लेस नहीं, एक स्वतंत्र ट्रस्ट लेयर हैं — कहीं से भी खरीदा गया प्रोडक्ट जांचें।",
+      heading: "4 आसान स्टेप्स में GlowSure आपको सुरक्षित खरीदारी में मदद करता है",
+      subheading:
+        "स्वतंत्र ग्राहक जांच — यह तब भी काम करती है जब ब्रांड हमारे साथ जुड़ा न हो।",
       steps: [
         {
-          title: "1. ब्रांड यूनिट QR बनाता है",
-          desc: "ब्रांड हर एक बॉटल के लिए रैंडम 12-अक्षर Base32 + चेकसम और क्रिप्टोग्राफिक QR कोड बनाते हैं।",
+          title: "1. बैच कोड डिकोड करें",
+          desc: "सीरम, क्रीम या सनस्क्रीन पर छपा बैच कोड डालें और फॉर्मेट व अनुमानित एक्सपायरी देखें।",
         },
         {
-          title: "2. QR स्कैन या कोड दर्ज करें",
-          desc: "सील पर लगे QR को स्कैन करें (/v/[code] खुलेगा) या /verify पर हाथ से कोड डालें।",
+          title: "2. ऑर्डर से पहले सेलर जांचें",
+          desc: "Amazon, Nykaa, Flipkart या Meesho सेलर के कन्फर्म रिपोर्ट और रिव्यू देखें।",
         },
         {
-          title: "3. ताज़गी और लैब जांच",
-          desc: "असली / पहले से स्कैन / नकली स्टेटस, Mfg/Expiry तारीख और बची हुई शेल्फ-लाइफ तुरंत देखें।",
+          title: "3. ब्रांड QR सील स्कैन करें (वैकल्पिक)",
+          desc: "यदि पैक पर GlowSure QR सील है, तो यूनिट-लेवल जांच के लिए स्कैन करें।",
         },
         {
-          title: "4. क्लोन अलर्ट और रिपोर्टिंग",
-          desc: "एक ही कोड बार-बार स्कैन होने पर अलर्ट मिलता है और आप फोटो के साथ नकली विक्रेता की रिपोर्ट कर सकते हैं।",
+          title: "4. दूसरे खरीदारों को चेतावनी दें",
+          desc: "टूटी सील, अजीब गंध या बदली गई तारीख की फोटो अपलोड कर रिपोर्ट दर्ज करें।",
         },
       ],
     },
@@ -137,10 +205,54 @@ export const TRANSLATIONS = {
       invalid_signature: "अमान्य या नकली (FAKE)",
       not_found: "अमान्य या नकली (FAKE)",
     },
-    verifyPage: {
-      title: "हाथ से स्किनकेयर कोड जांचें",
+    checkPage: {
+      pill: "ग्राहक बैच डिकोडर · मुफ़्त और पब्लिक",
+      title: "स्किनकेयर बैच कोड और एक्सपायरी जांचें",
       subtitle:
-        "QR स्टिकर खराब हो गया है? पैकेट पर छपा बॉटल कोड नीचे लिखें और तुरंत असली-नकली जांचें।",
+        "ब्रांड चुनें और पैकेट पर छपा बैच कोड डालें। किसी ब्रांड लॉगिन की ज़रूरत नहीं।",
+      disclaimer:
+        "यह केवल मार्गदर्शन (Guidance) है — असली होने का प्रमाण नहीं है। नकली विक्रेता असली बैच कोड भी कॉपी कर सकते हैं; सेलर स्कोर और पैकेजिंग भी जांचें।",
+      brandLabel: "ब्रांड चुनें या खोजें",
+      brandSearchPlaceholder: "ब्रांड खोजें (जैसे Minimalist, CeraVe, COSRX...)",
+      batchLabel: "बैच / लॉट कोड",
+      batchPlaceholder: "जैसे MN2508A1, 28Y401, 20250412A",
+      optionalDates: "वैकल्पिक: पैक पर छपी तारीख से मिलान करें",
+      mfgLabel: "पैक पर छपी Mfg तारीख (वैकल्पिक)",
+      expLabel: "पैक पर छपी Expiry तारीख (वैकल्पिक)",
+      photoLabel: "पैक फोटो (वैकल्पिक)",
+      checkBtn: "बैच कोड जांचें",
+      checkingBtn: "जांच हो रही है...",
+      calcTab: "एक्सपायरी कैलकुलेटर",
+      calcTitle: "आपका ब्रांड लिस्ट में नहीं है? हाथ से एक्सपायरी निकालें",
+      calcSubtitle:
+        "पैक पर लिखी निर्माण तिथि और शेल्फ-लाइफ या PAO (खोलने के बाद महीने) दर्ज करें।",
+      calcMfg: "निर्माण तिथि (Mfg Date)",
+      calcShelf: "शेल्फ लाइफ (महीने)",
+      calcPao: "खोलने के बाद PAO (महीने, वैकल्पिक)",
+      calcOpened: "खोलने की तारीख (वैकल्पिक)",
+      calcBtn: "एक्सपायरी और ताज़गी निकालें",
+      statuses: {
+        LOOKS_CONSISTENT: "बैच कोड फॉर्मेट सही लग रहा है",
+        EXPIRED: "प्रोडक्ट एक्सपायर हो सकता है",
+        FORMAT_MISMATCH: "ब्रांड के सामान्य फॉर्मेट से मेल नहीं खाता — सावधान रहें",
+        UNKNOWN_BRAND_OR_FORMAT: "ब्रांड या फॉर्मेट अभी डेटाबेस में नहीं है",
+      },
+    },
+    sellersPage: {
+      pill: "मार्केटप्लेस सेलर ट्रस्ट स्कोर",
+      title: "खरीदने से पहले स्किनकेयर सेलर जांचें",
+      subtitle:
+        "Amazon, Nykaa, Flipkart, Meesho या लोकल दुकान के सेलर खोजें। केवल सत्यापित (Confirmed) रिपोर्ट्स से स्कोर तय होता है।",
+      searchPlaceholder: "सेलर का नाम खोजें...",
+      addSellerTitle: "सेलर लिस्ट में नहीं है? ट्रैक करने के लिए जोड़ें",
+      notEnoughData: "पर्याप्त डेटा नहीं (Not enough data)",
+      communityNotice:
+        "कम्युनिटी द्वारा रिपोर्ट किया गया (Reported by community) — यह कानूनी फैसला नहीं, बल्कि मॉडरेटेड संकेतों पर आधारित स्कोर है।",
+    },
+    verifyPage: {
+      title: "हाथ से ब्रांड QR कोड जांचें",
+      subtitle:
+        "QR स्टिकर खराब हो गया है? पैकेट पर छपा बॉटल कोड नीचे लिखें।",
       reportSuspicious: "संदिग्ध प्रोडक्ट की रिपोर्ट करें",
       mfgDate: "निर्माण तिथि (Mfg)",
       expiryDate: "समाप्ति तिथि (Expiry)",
@@ -151,8 +263,10 @@ export const TRANSLATIONS = {
     reportPage: {
       title: "नकली या छेड़छाड़ किए गए प्रोडक्ट की रिपोर्ट करें",
       subtitle:
-        "भारत में किसी भी ऑनलाइन प्लेटफॉर्म या दुकान के नकली QR, टूटी सील या बदली गई एक्सपायरी की शिकायत दर्ज करें।",
+        "टूटी सील, अजीब गंध/बनावट या बदली गई एक्सपायरी के बारे में अन्य ग्राहकों को सचेत करें (अधिकतम 3 फोटो)।",
       submitBtn: "रिपोर्ट सबमिट करें",
+      communityBanner:
+        "नीचे दी गई सभी रिपोर्ट्स 'कम्युनिटी द्वारा रिपोर्ट की गई' (Reported by community) हैं और इन्हें अंतिम प्रमाण न मानें। मॉडरेटर हर केस की जांच करते हैं।",
     },
   },
 } as const;

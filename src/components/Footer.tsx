@@ -53,23 +53,33 @@ export function Footer() {
           </h3>
           <ul className="space-y-2.5 text-white/85">
             <li>
-              <Link href="/" className="hover:text-white transition-colors">
-                Scan &amp; Verify QR
+              <Link href="/check-link" className="hover:text-white transition-colors">
+                Product Link &amp; Seller Check
               </Link>
             </li>
             <li>
-              <Link href="/verify" className="hover:text-white transition-colors">
-                Manual Code Check
+              <Link href="/delivery-check" className="hover:text-white transition-colors">
+                Post-Delivery Checklist
               </Link>
             </li>
             <li>
-              <Link href="/brands" className="hover:text-white transition-colors">
-                Verified Brands &amp; Recalls
+              <Link href="/check" className="hover:text-white transition-colors">
+                Check Batch Code &amp; Expiry
+              </Link>
+            </li>
+            <li>
+              <Link href="/sellers" className="hover:text-white transition-colors">
+                Seller Trust Scores
               </Link>
             </li>
             <li>
               <Link href="/report" className="hover:text-white transition-colors">
-                Report Counterfeit Seller
+                Report Suspicious Product
+              </Link>
+            </li>
+            <li>
+              <Link href="/verify" className="hover:text-white transition-colors">
+                Brand QR Seal Check
               </Link>
             </li>
           </ul>

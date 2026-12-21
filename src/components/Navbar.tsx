@@ -15,10 +15,12 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", label: t.nav.home },
-    { href: "/verify", label: t.nav.verify },
-    { href: "/brands", label: t.nav.brands },
+    { href: "/check-link", label: t.nav.checkLink },
+    { href: "/delivery-check", label: t.nav.delivery },
+    { href: "/check", label: t.nav.check },
+    { href: "/sellers", label: t.nav.sellers },
     { href: "/report", label: t.nav.report },
-    { href: "/dashboard", label: t.nav.dashboard },
+    { href: "/verify", label: t.nav.verify },
     { href: "/admin", label: t.nav.admin },
   ];
 
