@@ -191,25 +191,25 @@ export default function DeliveryCheckPage() {
     if (!ctx) return;
 
     // Background
-    ctx.fillStyle = "#F3EFF8";
+    ctx.fillStyle = "#F8E8E6";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Card frame
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(36, 36, 888, 468);
-    ctx.strokeStyle = "#E7E0EE";
+    ctx.strokeStyle = "#F0D8D6";
     ctx.lineWidth = 3;
     ctx.strokeRect(36, 36, 888, 468);
 
     // Header bar
-    ctx.fillStyle = "#6F3FA5";
+    ctx.fillStyle = "#C77D83";
     ctx.fillRect(36, 36, 888, 72);
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "bold 26px sans-serif";
     ctx.fillText("GlowSure · Post-Delivery Check Summary", 64, 82);
 
     // Product metadata
-    ctx.fillStyle = "#201A25";
+    ctx.fillStyle = "#292323";
     ctx.font = "bold 24px sans-serif";
     ctx.fillText(
       `${brandName.trim() || "Skincare Product"}${productName.trim() ? ` — ${productName.trim()}` : ""}`,
@@ -217,7 +217,7 @@ export default function DeliveryCheckPage() {
       152
     );
 
-    ctx.fillStyle = "#6F6875";
+    ctx.fillStyle = "#8C7777";
     ctx.font = "18px sans-serif";
     ctx.fillText(
       `Seller: ${sellerName.trim() || "Not specified"}   |   Batch: ${batchCode.trim() || "Not entered"}`,
@@ -252,7 +252,7 @@ export default function DeliveryCheckPage() {
     ctx.fillText(summary.headline.slice(0, 72), 84, 280);
 
     // Checklist rows
-    ctx.fillStyle = "#201A25";
+    ctx.fillStyle = "#292323";
     ctx.font = "16px sans-serif";
     CHECK_STEPS.forEach((step, idx) => {
       const state = answers[step.id];
@@ -260,7 +260,7 @@ export default function DeliveryCheckPage() {
       ctx.fillText(`${mark}  ${step.enTitle}`, 64, 338 + idx * 28);
     });
 
-    ctx.fillStyle = "#6F6875";
+    ctx.fillStyle = "#8C7777";
     ctx.font = "14px sans-serif";
     ctx.fillText(
       "Guidance only — check batch code & community seller scores on GlowSure.",
@@ -276,19 +276,19 @@ export default function DeliveryCheckPage() {
   }
 
   return (
-    <div className="bg-[#F3EFF8]/45 min-h-[82vh] py-10">
+    <div className="bg-[#FFF9F7] min-h-[82vh] py-10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E0EE] text-[#6F3FA5] text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#F0D8D6] text-[#C77D83] text-xs font-semibold">
             <ClipboardCheck className="w-3.5 h-3.5" />
             {isHi ? "डिलीवरी के बाद 60-सेकंड जांच" : "Interactive Post-Delivery Inspection"}
           </div>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#201A25]">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#292323]">
             {isHi
               ? "पार्सल आने के बाद 5 बिंदुओं पर जांच करें"
               : "Post-Delivery Skincare Checklist"}
           </h1>
-          <p className="text-sm sm:text-base text-[#6F6875] max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#8C7777] max-w-2xl mx-auto">
             {isHi
               ? "क्रीम या सीरम त्वचा पर लगाने से पहले सील, प्रिंटिंग, बैच स्टाम्प और टेक्सचर जांचें और रिपोर्ट शेयर करें।"
               : "Inspect your delivered pack before breaking the final seal. Download or share your check summary, decode the batch code, or report concerns."}
@@ -351,22 +351,22 @@ export default function DeliveryCheckPage() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="text-xs font-bold uppercase tracking-wide text-[#6F3FA5]">
+                    <div className="text-xs font-bold uppercase tracking-wide text-[#C77D83]">
                       Check {idx + 1} of {CHECK_STEPS.length}
                     </div>
-                    <h2 className="font-semibold text-[#201A25]">
+                    <h2 className="font-semibold text-[#292323]">
                       {isHi ? step.hiTitle : step.enTitle}
                     </h2>
-                    <p className="text-xs text-[#6F6875]">{isHi ? step.hiHint : step.enHint}</p>
+                    <p className="text-xs text-[#8C7777]">{isHi ? step.hiHint : step.enHint}</p>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => setAnswers((p) => ({ ...p, [step.id]: "pass" }))}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
+                      className={`min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer transition-colors ${
                         val === "pass"
                           ? "bg-emerald-700 text-white border-emerald-700"
-                          : "bg-white text-[#201A25] border-[#E7E0EE] hover:bg-emerald-50"
+                          : "bg-white text-[#292323] border-[#F0D8D6] hover:bg-emerald-50"
                       }`}
                     >
                       {isHi ? "सही दिखा ✓" : "Looks OK ✓"}
@@ -374,10 +374,10 @@ export default function DeliveryCheckPage() {
                     <button
                       type="button"
                       onClick={() => setAnswers((p) => ({ ...p, [step.id]: "concern" }))}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
+                      className={`min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer transition-colors ${
                         val === "concern"
                           ? "bg-red-700 text-white border-red-700"
-                          : "bg-white text-[#201A25] border-[#E7E0EE] hover:bg-red-50"
+                          : "bg-white text-[#292323] border-[#F0D8D6] hover:bg-red-50"
                       }`}
                     >
                       {isHi ? "गड़बड़ी दिखी !" : "Concern Spotted !"}
@@ -398,7 +398,7 @@ export default function DeliveryCheckPage() {
                 ? "border-amber-300 bg-amber-50/60"
                 : summary.level === "LOOKS_CONSISTENT"
                   ? "border-emerald-300 bg-emerald-50/60"
-                  : "border-[#E7E0EE] bg-white"
+                  : "border-[#F0D8D6] bg-white"
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -413,7 +413,7 @@ export default function DeliveryCheckPage() {
                 <CheckCircle2 className="w-8 h-8 text-emerald-700 shrink-0" />
               )}
               {summary.level === "INCOMPLETE" && (
-                <Info className="w-8 h-8 text-[#6F3FA5] shrink-0" />
+                <Info className="w-8 h-8 text-[#C77D83] shrink-0" />
               )}
               <div>
                 <Badge
@@ -430,38 +430,38 @@ export default function DeliveryCheckPage() {
                   {summary.passCount} OK · {summary.concernCount} Concerns ({summary.completed}/
                   {CHECK_STEPS.length} checked)
                 </Badge>
-                <h2 className="font-editorial text-2xl font-semibold text-[#201A25] mt-1">
+                <h2 className="font-editorial text-2xl font-semibold text-[#292323] mt-1">
                   {summary.headline}
                 </h2>
               </div>
             </div>
           </div>
 
-          <p className="text-sm text-[#201A25]">{summary.note}</p>
+          <p className="text-sm text-[#292323]">{summary.note}</p>
 
-          <div className="flex flex-wrap gap-2.5">
-            <Button type="button" variant="outline" size="sm" onClick={handleCopyText}>
+          <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
+            <Button type="button" variant="outline" size="sm" className="w-full sm:w-auto" onClick={handleCopyText}>
               {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
               {copied ? "Copied Summary Text" : "Copy Shareable Text"}
             </Button>
-            <Button type="button" variant="outline" size="sm" onClick={handleNativeShare}>
+            <Button type="button" variant="outline" size="sm" className="w-full sm:w-auto" onClick={handleNativeShare}>
               <Share2 className="w-4 h-4" /> Share Summary
             </Button>
-            <Button type="button" variant="outline" size="sm" onClick={handleDownloadImage}>
+            <Button type="button" variant="outline" size="sm" className="w-full sm:w-auto" onClick={handleDownloadImage}>
               <Download className="w-4 h-4" /> Download Summary Image (PNG)
             </Button>
           </div>
 
-          <div className="pt-3 border-t border-[#E7E0EE] flex flex-wrap gap-3">
+          <div className="pt-3 border-t border-[#F0D8D6] flex flex-col sm:flex-row flex-wrap gap-3">
             <Link
               href={`/check${batchCode ? `?batch=${encodeURIComponent(batchCode)}` : ""}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6F3FA5] hover:bg-[#5B318B] text-white text-xs font-semibold transition-colors"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#DFA6A5] hover:bg-[#C77D83] text-white text-xs sm:text-sm font-semibold transition-colors"
             >
               Decode Batch Code &amp; Expiry <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
               href={`/report?brand=${encodeURIComponent(brandName)}&product=${encodeURIComponent(productName)}&seller=${encodeURIComponent(sellerName)}&batch=${encodeURIComponent(batchCode)}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#E7E0EE] bg-white hover:bg-[#F3EFF8] text-[#201A25] text-xs font-semibold transition-colors"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#F0D8D6] bg-white hover:bg-[#F8E8E6] text-[#292323] text-xs sm:text-sm font-semibold transition-colors"
             >
               <Flag className="w-3.5 h-3.5 text-red-700" />
               Report Suspicious Product

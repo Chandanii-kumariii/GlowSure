@@ -1,31 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --brand-purple: #6f3fa5;
-  --brand-purple-hover: #5b318b;
-  --brand-lavender: #a98acb;
-  --bg-lavender: #f3eff8;
+  --bg-blush: #f8e8e6;
+  --bg-offwhite: #fff9f7;
+  --brand-rose: #dfa6a5;
+  --brand-accent: #c77d83;
+  --text-primary: #292323;
+  --text-secondary: #8c7777;
   --surface-white: #ffffff;
-  --text-main: #201a25;
-  --text-secondary: #6f6875;
-  --border-lavender: #e7e0ee;
+  --border-blush: #f0d8d6;
 }
 
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background-color: var(--surface-white);
-  color: var(--text-main);
-  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
+  background-color: var(--bg-offwhite);
+  color: var(--text-primary);
+  font-family: "Poppins", "Inter", "Noto Sans Devanagari", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 .font-editorial {
-  font-family: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+  font-family: "Playfair Display", "Noto Sans Devanagari", Georgia, serif;
   letter-spacing: -0.015em;
+}
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delayed {
+  animation: fadeUpSoft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-fade-up-delayed {
+    animation: none;
+  }
 }

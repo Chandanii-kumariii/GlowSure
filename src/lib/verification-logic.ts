@@ -131,13 +131,13 @@ export function evaluateUnitVerdict(
   let canonicalStatus: CanonicalVerificationStatus = "GENUINE";
   let headline =
     scannedBeforeCount > 0
-      ? `GENUINE — Scanned ${scannedBeforeCount} ${scannedBeforeCount === 1 ? "time" : "times"} before`
-      : "GENUINE — Authentic & Ready to Use";
+      ? `Code is valid in our records — Scanned ${scannedBeforeCount} ${scannedBeforeCount === 1 ? "time" : "times"} before`
+      : "Code is valid in our records";
   let summary =
     scannedBeforeCount > 0
-      ? `This ${input.productName} by ${input.brandName} (Batch ${input.batchCode}) is genuine. It was previously scanned ${scannedBeforeCount} ${scannedBeforeCount === 1 ? "time" : "times"}.`
-      : `This ${input.productName} is an original product from ${input.brandName} (Batch ${input.batchCode}).`;
-  let advisory = `Authorized MRP is ₹${input.mrpInr}. Confirm seller matches an authorized partner (${input.authorizedChannels
+      ? `Batch looks consistent in our records for ${input.productName} by ${input.brandName} (Batch ${input.batchCode}). Previously scanned ${scannedBeforeCount} ${scannedBeforeCount === 1 ? "time" : "times"}.`
+      : `Batch looks consistent in our records for ${input.productName} by ${input.brandName} (Batch ${input.batchCode}).`;
+  let advisory = `Guidance only — not proof of authenticity. Listed MRP is ₹${input.mrpInr}. Confirm seller matches an authorized partner (${input.authorizedChannels
     .slice(0, 3)
     .join(", ")}).`;
   let anomalyReason: string | null = null;
@@ -180,12 +180,12 @@ export function evaluateUnitVerdict(
       input.firstScannedAt?.toISOString().slice(0, 10) ?? "recently"
     }.`;
     advisory =
-      "Counterfeiters often copy one genuine QR onto hundreds of fake bottles. Verify the scratch-off Tamper PIN or report this seller.";
+      "Guidance only — not proof of authenticity. Counterfeiters often copy one valid QR code onto hundreds of fake bottles. Verify the scratch-off Tamper PIN or report this seller.";
   } else if (isExpired) {
-    // Past expiry date adds an EXPIRED warning in addition to the GENUINE/SUSPICIOUS status
+    // Past expiry date adds an EXPIRED warning in addition to the record status
     headline = `${headline} · EXPIRED`;
     advisory =
-      "WARNING: This product is past its expiry date. Do not apply expired skincare actives. If a seller relabelled the box, report them.";
+      "Guidance only — WARNING: This batch record is past its expiry date. Do not apply expired skincare actives. If a seller relabelled the box, report them.";
   }
 
   return {

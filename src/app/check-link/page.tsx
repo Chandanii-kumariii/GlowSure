@@ -69,9 +69,9 @@ const SIGNAL_STYLES: Record<
     badge: "destructive",
   },
   UNLISTED_SELLER: {
-    bg: "bg-[#F3EFF8]",
-    border: "border-[#A98ACB]",
-    text: "text-[#201A25]",
+    bg: "bg-[#F8E8E6]",
+    border: "border-[#DFA6A5]",
+    text: "text-[#292323]",
     badge: "secondary",
   },
 };
@@ -115,21 +115,21 @@ export default function CheckLinkPage() {
   const style = result ? SIGNAL_STYLES[result.overallSignal] : null;
 
   return (
-    <div className="bg-[#F3EFF8]/45 min-h-[82vh] py-10">
+    <div className="bg-[#FFF9F7] min-h-[82vh] py-10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E0EE] text-[#6F3FA5] text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#F0D8D6] text-[#C77D83] text-xs font-semibold">
             <Link2 className="w-3.5 h-3.5" />
             {isHi
               ? "बिना किसी वेबसाइट स्क्रैपिंग के लिंक और सेलर जांच"
               : "Product Link & Seller Risk Check (Zero Scraping)"}
           </div>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#201A25]">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#292323]">
             {isHi
               ? "खरीदने से पहले प्रोडक्ट लिंक और सेलर जांचें"
               : "Check a Skincare Product Link & Seller"}
           </h1>
-          <p className="text-sm sm:text-base text-[#6F6875] max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#8C7777] max-w-2xl mx-auto">
             {isHi
               ? "Amazon, Nykaa, Flipkart या Meesho का प्रोडक्ट लिंक, सेलर का नाम और ब्रांड डालें — हम बिना थर्ड-पार्टी साइट स्क्रैप किए तुरंत सेलर रिकॉर्ड व URL की जांच करते हैं।"
               : "Paste the listing URL and enter the seller & brand shown on the page. We validate the URL and check GlowSure's moderated seller database without scraping external stores."}
@@ -147,7 +147,7 @@ export default function CheckLinkPage() {
                 onChange={(e) => setProductUrl(e.target.value)}
                 placeholder="https://www.amazon.in/dp/... or https://www.nykaa.com/..."
               />
-              <div className="mt-1.5 flex flex-wrap gap-2 text-xs text-[#6F6875]">
+              <div className="mt-1.5 flex flex-wrap gap-2 text-xs text-[#8C7777]">
                 <span>Try sample:</span>
                 <button
                   type="button"
@@ -156,7 +156,7 @@ export default function CheckLinkPage() {
                     setSellerName("GlowKart DealHub");
                     setBrandName("The Ordinary");
                   }}
-                  className="text-[#6F3FA5] font-semibold underline cursor-pointer"
+                  className="text-[#C77D83] font-semibold underline cursor-pointer"
                 >
                   High-risk Meesho sample
                 </button>
@@ -168,7 +168,7 @@ export default function CheckLinkPage() {
                     setSellerName("Nykaa E-Retail Official");
                     setBrandName("Minimalist");
                   }}
-                  className="text-[#6F3FA5] font-semibold underline cursor-pointer"
+                  className="text-[#C77D83] font-semibold underline cursor-pointer"
                 >
                   Lower-risk Nykaa sample
                 </button>
@@ -202,8 +202,8 @@ export default function CheckLinkPage() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Button type="submit" size="lg" disabled={loading}>
+            <div className="flex flex-col sm:flex-row flex-wrap sm:items-center gap-3 sticky bottom-3 z-20 sm:static">
+              <Button type="submit" size="lg" className="w-full sm:w-auto shadow-md sm:shadow-sm" disabled={loading}>
                 {loading
                   ? isHi
                     ? "जांच हो रही है..."
@@ -214,16 +214,16 @@ export default function CheckLinkPage() {
               </Button>
               <Link
                 href="/sellers"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6F3FA5] hover:underline"
+                className="min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm font-semibold text-[#C77D83] hover:underline"
               >
-                <Store className="w-3.5 h-3.5" />
+                <Store className="w-4 h-4" />
                 {isHi ? "सभी सेलर्स खोजें" : "Search all sellers directory →"}
               </Link>
             </div>
           </form>
 
-          <div className="rounded-xl bg-[#F3EFF8] border border-[#E7E0EE] p-3.5 text-xs text-[#6F6875] flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-[#6F3FA5] shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-[#F8E8E6] border border-[#F0D8D6] p-3.5 text-xs text-[#8C7777] flex items-start gap-2.5">
+            <Info className="w-4 h-4 text-[#C77D83] shrink-0 mt-0.5" />
             <span>
               {isHi
                 ? "हम किसी थर्ड-पार्टी मार्केटप्लेस को स्क्रैप नहीं करते। केवल URL नियम और कम्युनिटी रिपोर्ट के आधार पर मार्गदर्शन देते हैं।"
@@ -247,21 +247,21 @@ export default function CheckLinkPage() {
                     <AlertTriangle className="w-9 h-9 text-amber-700 shrink-0" />
                   )}
                   {result.overallSignal === "UNLISTED_SELLER" && (
-                    <HelpCircle className="w-9 h-9 text-[#6F3FA5] shrink-0" />
+                    <HelpCircle className="w-9 h-9 text-[#C77D83] shrink-0" />
                   )}
                   <div>
-                    <Badge variant={style.badge} className="mb-1.5">
+                    <Badge variant={style.badge} className="mb-2 px-3.5 py-1 text-sm sm:text-base">
                       {result.detectedPlatform} · {result.overallSignal.replace(/_/g, " ")}
                     </Badge>
-                    <h2 className={`font-editorial text-2xl font-semibold ${style.text}`}>
+                    <h2 className={`font-editorial text-xl sm:text-2xl font-semibold ${style.text}`}>
                       {result.headline}
                     </h2>
                   </div>
                 </div>
                 {result.seller && result.seller.score !== null && (
-                  <div className="px-4 py-2 rounded-2xl bg-white/90 border border-[#E7E0EE] text-center">
-                    <div className="text-[11px] uppercase text-[#6F6875]">Seller Score</div>
-                    <div className="text-2xl font-bold text-[#201A25]">{result.seller.score}/100</div>
+                  <div className="px-4 py-2 rounded-2xl bg-white/90 border border-[#F0D8D6] text-center">
+                    <div className="text-[11px] uppercase text-[#8C7777]">Seller Score</div>
+                    <div className="text-2xl font-bold text-[#292323]">{result.seller.score}/100</div>
                   </div>
                 )}
               </div>
@@ -270,23 +270,23 @@ export default function CheckLinkPage() {
 
             <div className="p-6 bg-white space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-[#F3EFF8]/60 border border-[#E7E0EE]">
-                  <div className="text-[#6F6875]">Detected Domain / Platform</div>
-                  <div className="font-semibold text-[#201A25] mt-0.5">
+                <div className="p-3.5 rounded-2xl bg-[#F8E8E6]/60 border border-[#F0D8D6]">
+                  <div className="text-[#8C7777]">Detected Domain / Platform</div>
+                  <div className="font-semibold text-[#292323] mt-0.5">
                     {result.detectedPlatform} ({result.hostname})
                   </div>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#F3EFF8]/60 border border-[#E7E0EE]">
-                  <div className="text-[#6F6875]">Seller Status</div>
-                  <div className="font-semibold text-[#201A25] mt-0.5">
+                <div className="p-3.5 rounded-2xl bg-[#F8E8E6]/60 border border-[#F0D8D6]">
+                  <div className="text-[#8C7777]">Seller Status</div>
+                  <div className="font-semibold text-[#292323] mt-0.5">
                     {result.seller
                       ? `${result.seller.name} (${result.seller.confirmedCount} confirmed reports)`
                       : "Not in database yet"}
                   </div>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#F3EFF8]/60 border border-[#E7E0EE]">
-                  <div className="text-[#6F6875]">Brand Batch Format</div>
-                  <div className="font-semibold text-[#201A25] mt-0.5">
+                <div className="p-3.5 rounded-2xl bg-[#F8E8E6]/60 border border-[#F0D8D6]">
+                  <div className="text-[#8C7777]">Brand Batch Format</div>
+                  <div className="font-semibold text-[#292323] mt-0.5">
                     {result.hasBatchRule
                       ? `Supported (e.g. ${result.batchFormatExample})`
                       : "Use manual Expiry Calculator"}
@@ -302,28 +302,28 @@ export default function CheckLinkPage() {
                 </div>
               )}
 
-              <div className="rounded-xl border border-[#E7E0EE] p-3.5 text-xs text-[#6F6875]">
+              <div className="rounded-xl border border-[#F0D8D6] p-3.5 text-xs text-[#8C7777]">
                 <strong>Disclaimer:</strong> {result.disclaimer}
               </div>
 
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
                 {result.seller && (
                   <Link
                     href={`/sellers/${result.seller.id}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6F3FA5] hover:bg-[#5B318B] text-white text-xs font-semibold transition-colors"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#DFA6A5] hover:bg-[#C77D83] text-white text-xs sm:text-sm font-semibold transition-colors"
                   >
                     View Seller History <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 )}
                 <Link
                   href="/delivery-check"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E7E0EE] bg-white hover:bg-[#F3EFF8] text-[#201A25] text-xs font-semibold transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#F0D8D6] bg-white hover:bg-[#F8E8E6] text-[#292323] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   Run Post-Delivery Checklist
                 </Link>
                 <Link
                   href="/check"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E7E0EE] bg-white hover:bg-[#F3EFF8] text-[#201A25] text-xs font-semibold transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#F0D8D6] bg-white hover:bg-[#F8E8E6] text-[#292323] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   Check Batch Code
                 </Link>

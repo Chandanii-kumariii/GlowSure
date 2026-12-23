@@ -104,17 +104,17 @@ export default function SellersLookupPage() {
   }
 
   return (
-    <div className="bg-[#F3EFF8]/45 min-h-[82vh] py-10">
+    <div className="bg-[#FFF9F7] min-h-[82vh] py-10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E0EE] text-[#6F3FA5] text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#F0D8D6] text-[#C77D83] text-xs font-semibold">
             <Store className="w-3.5 h-3.5" />
             {t.sellersPage.pill}
           </div>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#201A25]">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#292323]">
             {t.sellersPage.title}
           </h1>
-          <p className="text-sm sm:text-base text-[#6F6875] max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#8C7777] max-w-2xl mx-auto">
             {t.sellersPage.subtitle}
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function SellersLookupPage() {
         <Card className="p-5 sm:p-6 space-y-4">
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#6F6875] absolute left-3.5 top-3.5" />
+              <Search className="w-4 h-4 text-[#8C7777] absolute left-3.5 top-3.5" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -136,7 +136,7 @@ export default function SellersLookupPage() {
                 setPlatform(e.target.value);
                 loadSellers(query, e.target.value);
               }}
-              className="h-11 rounded-xl border border-[#E7E0EE] bg-white px-3.5 text-sm text-[#201A25]"
+              className="min-h-[44px] h-11 rounded-xl border border-[#F0D8D6] bg-white px-3.5 text-base sm:text-sm text-[#292323]"
             >
               {PLATFORMS.map((p) => (
                 <option key={p} value={p}>
@@ -147,16 +147,16 @@ export default function SellersLookupPage() {
             <Button type="submit">Search Seller</Button>
           </form>
 
-          <div className="rounded-xl bg-[#F3EFF8] border border-[#E7E0EE] p-3 text-xs text-[#6F6875] flex items-start gap-2">
-            <Info className="w-4 h-4 text-[#6F3FA5] shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-[#F8E8E6] border border-[#F0D8D6] p-3 text-xs text-[#8C7777] flex items-start gap-2">
+            <Info className="w-4 h-4 text-[#C77D83] shrink-0 mt-0.5" />
             <span>{t.sellersPage.communityNotice}</span>
           </div>
         </Card>
 
         {loading ? (
-          <Card className="p-8 text-center text-sm text-[#6F6875]">Loading seller scores...</Card>
+          <Card className="p-8 text-center text-sm text-[#8C7777]">Loading seller scores...</Card>
         ) : sellers.length === 0 ? (
-          <Card className="p-8 text-center text-sm text-[#6F6875]">
+          <Card className="p-8 text-center text-sm text-[#8C7777]">
             No sellers matched your search. You can add the seller below to start tracking reviews &amp; reports.
           </Card>
         ) : (
@@ -176,19 +176,19 @@ export default function SellersLookupPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
                       <Badge variant="outline">{s.platform}</Badge>
-                      <h2 className="font-semibold text-lg text-[#201A25]">{s.name}</h2>
-                      <p className="text-xs text-[#6F6875]">{s.label}</p>
+                      <h2 className="font-semibold text-lg text-[#292323]">{s.name}</h2>
+                      <p className="text-xs text-[#8C7777]">{s.label}</p>
                     </div>
                     <div className="text-right shrink-0">
                       {s.score === null ? (
                         <Badge variant="secondary">{t.sellersPage.notEnoughData}</Badge>
                       ) : (
                         <div className="space-y-1">
-                          <div className="text-3xl font-bold text-[#201A25]">
+                          <div className="text-3xl font-bold text-[#292323]">
                             {s.score}
-                            <span className="text-xs font-normal text-[#6F6875]">/100</span>
+                            <span className="text-xs font-normal text-[#8C7777]">/100</span>
                           </div>
-                          <Badge variant={scoreBadge}>
+                          <Badge variant={scoreBadge} className="text-xs sm:text-sm px-3 py-1">
                             {s.tier === "HIGH_TRUST" && (
                               <span className="inline-flex items-center gap-1">
                                 <CheckCircle2 className="w-3 h-3" /> Lower Risk
@@ -210,31 +210,31 @@ export default function SellersLookupPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 text-center text-xs bg-[#F3EFF8]/70 border border-[#E7E0EE] rounded-xl p-2.5">
+                  <div className="grid grid-cols-3 gap-2 text-center text-xs bg-[#F8E8E6]/70 border border-[#F0D8D6] rounded-xl p-2.5">
                     <div>
                       <div className="font-bold text-red-700">{s.confirmedCount}</div>
-                      <div className="text-[#6F6875]">Confirmed Fake</div>
+                      <div className="text-[#8C7777]">Confirmed Fake</div>
                     </div>
                     <div>
-                      <div className="font-bold text-[#201A25]">{s.dismissedCount}</div>
-                      <div className="text-[#6F6875]">Dismissed</div>
+                      <div className="font-bold text-[#292323]">{s.dismissedCount}</div>
+                      <div className="text-[#8C7777]">Dismissed</div>
                     </div>
                     <div>
-                      <div className="font-bold text-[#6F3FA5]">{s.reviewCount}</div>
-                      <div className="text-[#6F6875]">Reviews</div>
+                      <div className="font-bold text-[#C77D83]">{s.reviewCount}</div>
+                      <div className="text-[#8C7777]">Reviews</div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <Link
                       href={`/sellers/${s.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6F3FA5] hover:underline"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#C77D83] hover:underline"
                     >
                       View Seller Reports &amp; Reviews <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <Link
                       href={`/report?seller=${encodeURIComponent(s.name)}&platform=${encodeURIComponent(s.platform)}`}
-                      className="text-xs text-[#6F6875] hover:text-[#201A25]"
+                      className="min-h-[44px] inline-flex items-center text-xs text-[#8C7777] hover:text-[#292323]"
                     >
                       Report issue
                     </Link>
@@ -246,8 +246,8 @@ export default function SellersLookupPage() {
         )}
 
         <Card className="p-6 space-y-4">
-          <div className="flex items-center gap-2 font-semibold text-[#201A25]">
-            <PlusCircle className="w-5 h-5 text-[#6F3FA5]" />
+          <div className="flex items-center gap-2 font-semibold text-[#292323]">
+            <PlusCircle className="w-5 h-5 text-[#C77D83]" />
             {t.sellersPage.addSellerTitle}
           </div>
           <form onSubmit={handleAddSeller} className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
@@ -269,7 +269,7 @@ export default function SellersLookupPage() {
                     e.target.value as "Amazon" | "Nykaa" | "Flipkart" | "Meesho" | "Other"
                   )
                 }
-                className="w-full h-11 rounded-xl border border-[#E7E0EE] bg-white px-3 text-sm text-[#201A25]"
+                className="w-full min-h-[44px] h-11 rounded-xl border border-[#F0D8D6] bg-white px-3 text-base sm:text-sm text-[#292323]"
               >
                 <option value="Amazon">Amazon</option>
                 <option value="Nykaa">Nykaa</option>

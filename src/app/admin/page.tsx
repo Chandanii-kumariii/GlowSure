@@ -308,7 +308,7 @@ export default function AdminConsolePage() {
 
   if (sessionStatus === "loading") {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-sm text-zinc-500">
+      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-sm text-[#8C7777]">
         Checking session...
       </div>
     );
@@ -316,17 +316,17 @@ export default function AdminConsolePage() {
 
   if (!session?.user) {
     return (
-      <div className="bg-[#F3EFF8]/45 min-h-[75vh] py-14">
+      <div className="bg-[#FFF9F7] min-h-[75vh] py-14">
         <div className="max-w-md mx-auto px-4">
           <Card className="p-7 shadow-lg space-y-6">
             <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-[#6F3FA5] text-white flex items-center justify-center mx-auto shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-[#DFA6A5] text-white flex items-center justify-center mx-auto shadow-xs">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h1 className="font-editorial text-2xl font-semibold text-[#201A25]">
+              <h1 className="font-editorial text-2xl font-semibold text-[#292323]">
                 GlowSure Admin Panel
               </h1>
-              <p className="text-xs text-[#6F6875]">
+              <p className="text-xs text-[#8C7777]">
                 Restricted to GlowSure Trust &amp; Safety Administrators (ADMIN role).
               </p>
             </div>
@@ -355,15 +355,8 @@ export default function AdminConsolePage() {
               <Button type="submit" className="w-full">Sign In as Admin</Button>
             </form>
 
-            <div className="border-t border-[#E7E0EE] pt-4">
-              <button
-                type="button"
-                onClick={() => doLogin("admin@glowsure.in", "GlowSureDemo!2026")}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#E7E0EE] bg-[#F3EFF8]/50 hover:bg-[#F3EFF8] transition-colors cursor-pointer"
-              >
-                <div className="text-xs font-semibold text-[#201A25]">Demo Trust Admin Account</div>
-                <div className="text-[11px] text-[#6F6875]">admin@glowsure.in</div>
-              </button>
+            <div className="border-t border-[#F0D8D6] pt-4 text-center text-xs text-[#8C7777]">
+              Admin password is set via <code>SEED_ADMIN_PASSWORD</code> during database seeding.
             </div>
           </Card>
         </div>
@@ -373,14 +366,14 @@ export default function AdminConsolePage() {
 
   if (session.user.role !== "ADMIN") {
     return (
-      <div className="bg-[#F3EFF8]/45 min-h-[75vh] py-14">
+      <div className="bg-[#FFF9F7] min-h-[75vh] py-14">
         <div className="max-w-lg mx-auto px-4">
           <Card className="p-7 text-center space-y-4">
             <ShieldAlert className="w-10 h-10 text-red-700 mx-auto" />
-            <h1 className="font-editorial text-2xl font-semibold text-[#201A25]">
+            <h1 className="font-editorial text-2xl font-semibold text-[#292323]">
               Admin Access Required
             </h1>
-            <p className="text-sm text-[#6F6875]">
+            <p className="text-sm text-[#8C7777]">
               You are signed in as <strong>{session.user.email}</strong> with role{" "}
               <Badge variant="secondary">{session.user.role}</Badge>. Only{" "}
               <Badge>ADMIN</Badge> users can access global counterfeit triage and brand approvals.
@@ -395,23 +388,23 @@ export default function AdminConsolePage() {
   }
 
   return (
-    <div className="bg-[#F3EFF8]/40 min-h-[75vh] py-8">
+    <div className="bg-[#FFF9F7] min-h-[75vh] py-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-7">
         <Card className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6F3FA5]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C77D83]">
               <span>GlowSure Governance &amp; Trust Operations</span>
               <Badge>ADMIN</Badge>
             </div>
-            <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#201A25] mt-0.5">
+            <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#292323] mt-0.5">
               Platform Trust &amp; Counterfeit Command
             </h1>
-            <p className="text-xs text-[#6F6875] mt-0.5">Signed in as {session.user.name}</p>
+            <p className="text-xs text-[#8C7777] mt-0.5">Signed in as {session.user.name}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-2">
             <Link
               href="/admin/reports"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6F3FA5] text-white text-xs font-semibold hover:bg-[#5B318B]"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#DFA6A5] text-white text-xs sm:text-sm font-semibold hover:bg-[#C77D83]"
             >
               <ShieldAlert className="w-4 h-4" /> Full Moderation Queue
             </Link>
@@ -433,27 +426,27 @@ export default function AdminConsolePage() {
         )}
 
         {loading && !data ? (
-          <div className="text-sm text-zinc-500 py-10 text-center">Loading platform telemetry...</div>
+          <div className="text-sm text-[#8C7777] py-10 text-center">Loading platform telemetry...</div>
         ) : (
           data && (
             <>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <Card className="p-4 rounded-2xl">
-                  <div className="text-xs text-[#6F6875]">Verified / Pending Brands</div>
-                  <div className="text-2xl font-bold text-[#201A25] mt-1">
+                  <div className="text-xs text-[#8C7777]">Verified / Pending Brands</div>
+                  <div className="text-2xl font-bold text-[#292323] mt-1">
                     {data.kpis.verifiedBrands} / {data.kpis.pendingBrands} pending
                   </div>
                 </Card>
                 <Card className="p-4 rounded-2xl">
-                  <div className="text-xs text-[#6F6875]">Platform QR Units</div>
-                  <div className="text-2xl font-bold text-[#201A25] mt-1">{data.kpis.totalUnits}</div>
+                  <div className="text-xs text-[#8C7777]">Platform QR Units</div>
+                  <div className="text-2xl font-bold text-[#292323] mt-1">{data.kpis.totalUnits}</div>
                 </Card>
                 <Card className="p-4 rounded-2xl">
-                  <div className="text-xs text-[#6F6875]">Platform Consumer Scans</div>
-                  <div className="text-2xl font-bold text-[#6F3FA5] mt-1">{data.kpis.totalScans}</div>
+                  <div className="text-xs text-[#8C7777]">Platform Consumer Scans</div>
+                  <div className="text-2xl font-bold text-[#C77D83] mt-1">{data.kpis.totalScans}</div>
                 </Card>
                 <Card className="p-4 rounded-2xl">
-                  <div className="text-xs text-[#6F6875]">Open Fake Reports</div>
+                  <div className="text-xs text-[#8C7777]">Open Fake Reports</div>
                   <div className="text-2xl font-bold text-red-700 mt-1">{data.kpis.openReports}</div>
                 </Card>
               </div>
@@ -488,7 +481,7 @@ export default function AdminConsolePage() {
                     >
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-zinc-900">
+                          <span className="font-mono text-xs font-bold text-[#292323]">
                             {r.caseNumber}
                           </span>
                           <Badge variant="secondary">{r.brandName}</Badge>
@@ -499,12 +492,12 @@ export default function AdminConsolePage() {
                             </Badge>
                           )}
                         </div>
-                        <div className="text-sm font-semibold text-zinc-900">
+                        <div className="text-sm font-semibold text-[#292323]">
                           {r.productName} · Seller: {r.sellerName} ({r.city} {r.pincode})
                         </div>
-                        <p className="text-xs text-zinc-600">{r.description}</p>
+                        <p className="text-xs text-[#8C7777]">{r.description}</p>
                         {r.adminNotes && (
-                          <p className="text-xs text-[#6F3FA5] font-medium">
+                          <p className="text-xs text-[#C77D83] font-medium">
                             Admin Note: {r.adminNotes}
                           </p>
                         )}
@@ -513,7 +506,7 @@ export default function AdminConsolePage() {
                             href={r.photoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#6F3FA5] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#C77D83] hover:underline"
                           >
                             <ImageIcon className="w-3.5 h-3.5" /> Inspect Evidence Photo
                           </a>
@@ -536,7 +529,7 @@ export default function AdminConsolePage() {
                               e.target.value as AdminOverview["reports"][number]["status"]
                             )
                           }
-                          className="rounded-xl border border-[#E7E0EE] bg-[#F3EFF8]/45 px-3 py-2 text-xs font-semibold text-[#201A25]"
+                          className="min-h-[44px] w-full sm:w-auto rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] px-3 py-2 text-base sm:text-xs font-semibold text-[#292323]"
                         >
                           <option value="NEW">NEW</option>
                           <option value="INVESTIGATING">INVESTIGATING</option>
@@ -549,10 +542,56 @@ export default function AdminConsolePage() {
                 </TabsContent>
 
                 <TabsContent value="brands" className="space-y-6">
-                  <Card className="overflow-hidden">
+                  <div className="space-y-3 sm:hidden">
+                    {data.brands.map((b) => (
+                      <Card key={b.id} className="p-4 space-y-2.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="font-semibold text-[#292323]">{b.name}</div>
+                            <div className="text-xs text-[#8C7777]">{b.headquarters}</div>
+                          </div>
+                          <Badge
+                            variant={
+                              b.verifiedStatus === "VERIFIED"
+                                ? "success"
+                                : b.verifiedStatus === "PENDING"
+                                  ? "warning"
+                                  : "destructive"
+                            }
+                          >
+                            {b.verifiedStatus}
+                          </Badge>
+                        </div>
+                        <div className="text-xs font-mono text-[#292323]">{b.cdscoLicense}</div>
+                        <div className="text-xs text-[#8C7777]">
+                          {b._count.products} SKUs · {b._count.batches} batches · {b._count.units} units
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 pt-1">
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant={b.verifiedStatus === "VERIFIED" ? "outline" : "default"}
+                            onClick={() => handleUpdateBrandStatus(b.id, "VERIFIED")}
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" /> Approve
+                          </Button>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleUpdateBrandStatus(b.id, "REJECTED")}
+                          >
+                            <XCircle className="w-3.5 h-3.5 text-red-700" /> Reject
+                          </Button>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <Card className="hidden sm:block overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-sm">
-                        <thead className="bg-[#F3EFF8]/65 border-b border-[#E7E0EE] text-xs uppercase text-[#6F6875]">
+                        <thead className="bg-[#F8E8E6]/65 border-b border-[#F0D8D6] text-xs uppercase text-[#8C7777]">
                           <tr>
                             <th className="px-5 py-3.5">Brand</th>
                             <th className="px-5 py-3.5">CDSCO License</th>
@@ -561,15 +600,15 @@ export default function AdminConsolePage() {
                             <th className="px-5 py-3.5">Approve / Reject</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E7E0EE]">
+                        <tbody className="divide-y divide-[#F0D8D6]">
                           {data.brands.map((b) => (
                             <tr key={b.id}>
                               <td className="px-5 py-3.5">
-                                <div className="font-semibold text-zinc-900">{b.name}</div>
-                                <div className="text-xs text-zinc-500">{b.headquarters}</div>
+                                <div className="font-semibold text-[#292323]">{b.name}</div>
+                                <div className="text-xs text-[#8C7777]">{b.headquarters}</div>
                               </td>
                               <td className="px-5 py-3.5 font-mono text-xs">{b.cdscoLicense}</td>
-                              <td className="px-5 py-3.5 text-xs text-zinc-600">
+                              <td className="px-5 py-3.5 text-xs text-[#8C7777]">
                                 {b._count.products} SKUs · {b._count.batches} batches · {b._count.units} units
                               </td>
                               <td className="px-5 py-3.5">
@@ -617,7 +656,7 @@ export default function AdminConsolePage() {
                     <Card key={rule.id} className="p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-[#201A25]">{rule.brandName}</span>
+                          <span className="font-semibold text-[#292323]">{rule.brandName}</span>
                           <Badge variant="outline">{rule.decodeStrategy}</Badge>
                           {rule.isSampleData && (
                             <Badge variant="warning">Sample data — verify before launch</Badge>
@@ -653,16 +692,16 @@ export default function AdminConsolePage() {
                       </div>
 
                       {!isEditing ? (
-                        <div className="text-xs text-[#6F6875] space-y-1">
+                        <div className="text-xs text-[#8C7777] space-y-1">
                           <div>
-                            Example: <span className="font-mono text-[#201A25]">{rule.formatExample}</span> · Regex:{" "}
-                            <span className="font-mono text-[#201A25]">{rule.patternRegex}</span> · Shelf life:{" "}
+                            Example: <span className="font-mono text-[#292323]">{rule.formatExample}</span> · Regex:{" "}
+                            <span className="font-mono text-[#292323]">{rule.patternRegex}</span> · Shelf life:{" "}
                             {rule.shelfLifeMonths}m · PAO: {rule.paoMonths}m
                           </div>
                           <div>{rule.decodeNotes}</div>
                         </div>
                       ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E7E0EE]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#F0D8D6]">
                           <div>
                             <Label>Pattern Regex</Label>
                             <Input
@@ -751,8 +790,8 @@ export default function AdminConsolePage() {
               </TabsContent>
 
                   <Card className="p-6 space-y-4">
-                    <div className="flex items-center gap-2 font-semibold text-[#201A25]">
-                      <PlusCircle className="w-5 h-5 text-[#6F3FA5]" />
+                    <div className="flex items-center gap-2 font-semibold text-[#292323]">
+                      <PlusCircle className="w-5 h-5 text-[#C77D83]" />
                       Onboard New Verified Brand
                     </div>
                     <form onSubmit={handleCreateBrand} className="space-y-4">
@@ -794,7 +833,7 @@ export default function AdminConsolePage() {
                           <Input required value={channels} onChange={(e) => setChannels(e.target.value)} />
                         </div>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#e7e2d8]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#F0D8D6]">
                         <div>
                           <Label>Brand Login Email (optional)</Label>
                           <Input type="email" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} placeholder="qa@brand.in" />
@@ -813,32 +852,48 @@ export default function AdminConsolePage() {
 
                 <TabsContent value="demos" className="space-y-3">
                   {data.demoRequests.length === 0 ? (
-                    <Card className="p-8 text-center text-sm text-zinc-500">
+                    <Card className="p-8 text-center text-sm text-[#8C7777]">
                       No demo requests yet.
                     </Card>
                   ) : (
                     data.demoRequests.map((d) => (
                       <Card key={d.id} className="p-5 rounded-2xl space-y-1">
                         <div className="flex items-center justify-between">
-                          <div className="font-semibold text-zinc-900">
+                          <div className="font-semibold text-[#292323]">
                             {d.brandName} — {d.contactName}
                           </div>
                           <Badge variant="secondary">{d.monthlyUnits}</Badge>
                         </div>
-                        <div className="text-xs text-zinc-600">
+                        <div className="text-xs text-[#8C7777]">
                           {d.email} {d.phone ? `· ${d.phone}` : ""}
                         </div>
-                        {d.message && <p className="text-xs text-zinc-500 pt-1">{d.message}</p>}
+                        {d.message && <p className="text-xs text-[#8C7777] pt-1">{d.message}</p>}
                       </Card>
                     ))
                   )}
                 </TabsContent>
 
                 <TabsContent value="users">
-                  <Card className="overflow-hidden">
+                  <div className="space-y-3 sm:hidden">
+                    {data.users.map((u) => (
+                      <Card key={u.id} className="p-4 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-medium text-[#292323]">{u.name}</span>
+                          <Badge variant={u.role === "ADMIN" ? "default" : "secondary"}>
+                            {u.role}
+                          </Badge>
+                        </div>
+                        <div className="text-xs font-mono text-[#8C7777] break-all">{u.email}</div>
+                        <div className="text-xs text-[#8C7777]">
+                          {u.brand?.name ?? "Platform-wide"}
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+                  <Card className="hidden sm:block overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-sm">
-                        <thead className="bg-[#F3EFF8]/65 border-b border-[#E7E0EE] text-xs uppercase text-[#6F6875]">
+                        <thead className="bg-[#F8E8E6]/65 border-b border-[#F0D8D6] text-xs uppercase text-[#8C7777]">
                           <tr>
                             <th className="px-5 py-3.5">Name</th>
                             <th className="px-5 py-3.5">Email</th>
@@ -846,17 +901,17 @@ export default function AdminConsolePage() {
                             <th className="px-5 py-3.5">Assigned Brand</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E7E0EE]">
+                        <tbody className="divide-y divide-[#F0D8D6]">
                           {data.users.map((u) => (
                             <tr key={u.id}>
-                              <td className="px-5 py-3.5 font-medium text-zinc-900">{u.name}</td>
-                              <td className="px-5 py-3.5 text-xs font-mono text-zinc-600">{u.email}</td>
+                              <td className="px-5 py-3.5 font-medium text-[#292323]">{u.name}</td>
+                              <td className="px-5 py-3.5 text-xs font-mono text-[#8C7777]">{u.email}</td>
                               <td className="px-5 py-3.5">
                                 <Badge variant={u.role === "ADMIN" ? "default" : "secondary"}>
                                   {u.role}
                                 </Badge>
                               </td>
-                              <td className="px-5 py-3.5 text-xs text-zinc-600">
+                              <td className="px-5 py-3.5 text-xs text-[#8C7777]">
                                 {u.brand?.name ?? "Platform-wide"}
                               </td>
                             </tr>
@@ -868,10 +923,26 @@ export default function AdminConsolePage() {
                 </TabsContent>
 
                 <TabsContent value="audit">
-                  <Card className="overflow-hidden">
+                  <div className="space-y-3 sm:hidden">
+                    {data.auditLogs.map((log) => (
+                      <Card key={log.id} className="p-4 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge variant="outline">{log.action}</Badge>
+                          <span className="text-[11px] text-[#8C7777]">
+                            {new Date(log.createdAt).toLocaleDateString("en-IN")}
+                          </span>
+                        </div>
+                        <div className="text-xs font-mono text-[#292323] break-all">
+                          {log.actorEmail} · {log.targetType}:{log.targetId}
+                        </div>
+                        <div className="text-xs text-[#8C7777]">{log.details || "—"}</div>
+                      </Card>
+                    ))}
+                  </div>
+                  <Card className="hidden sm:block overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-sm">
-                        <thead className="bg-[#F3EFF8]/65 border-b border-[#E7E0EE] text-xs uppercase text-[#6F6875]">
+                        <thead className="bg-[#F8E8E6]/65 border-b border-[#F0D8D6] text-xs uppercase text-[#8C7777]">
                           <tr>
                             <th className="px-5 py-3.5">Timestamp</th>
                             <th className="px-5 py-3.5">Admin</th>
@@ -880,22 +951,22 @@ export default function AdminConsolePage() {
                             <th className="px-5 py-3.5">Details</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E7E0EE]">
+                        <tbody className="divide-y divide-[#F0D8D6]">
                           {data.auditLogs.map((log) => (
                             <tr key={log.id}>
-                              <td className="px-5 py-3.5 text-xs text-zinc-500 whitespace-nowrap">
+                              <td className="px-5 py-3.5 text-xs text-[#8C7777] whitespace-nowrap">
                                 {new Date(log.createdAt).toLocaleString("en-IN")}
                               </td>
-                              <td className="px-5 py-3.5 text-xs font-mono text-zinc-700">
+                              <td className="px-5 py-3.5 text-xs font-mono text-[#292323]">
                                 {log.actorEmail}
                               </td>
                               <td className="px-5 py-3.5">
                                 <Badge variant="outline">{log.action}</Badge>
                               </td>
-                              <td className="px-5 py-3.5 text-xs font-mono text-zinc-600">
+                              <td className="px-5 py-3.5 text-xs font-mono text-[#8C7777]">
                                 {log.targetType}:{log.targetId}
                               </td>
-                              <td className="px-5 py-3.5 text-xs text-zinc-700">
+                              <td className="px-5 py-3.5 text-xs text-[#292323]">
                                 {log.details || "—"}
                               </td>
                             </tr>

@@ -119,17 +119,17 @@ export function QrScannerModal({ open, onClose, onDetected }: QrScannerModalProp
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#201A25]/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#E7E0EE] max-w-md w-full overflow-hidden shadow-2xl">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E7E0EE]">
+    <div className="fixed inset-0 z-50 bg-[#292323]/55 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl border border-[#F0D8D6] max-w-md w-full overflow-hidden shadow-2xl">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#F0D8D6]">
           <div className="flex items-center gap-2">
-            <Camera className="w-5 h-5 text-[#6F3FA5]" />
-            <h3 className="font-semibold text-[#201A25]">Scan GlowSure QR Code</h3>
+            <Camera className="w-5 h-5 text-[#C77D83]" />
+            <h3 className="font-semibold text-[#292323]">Scan GlowSure QR Code</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#6F6875] hover:bg-[#F3EFF8] hover:text-[#6F3FA5]"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-lg text-[#8C7777] hover:bg-[#F8E8E6] hover:text-[#C77D83]"
             aria-label="Close scanner"
           >
             <X className="w-5 h-5" />
@@ -137,7 +137,7 @@ export function QrScannerModal({ open, onClose, onDetected }: QrScannerModalProp
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="relative rounded-2xl overflow-hidden bg-[#201A25] aspect-[4/3] flex items-center justify-center">
+          <div className="relative rounded-2xl overflow-hidden bg-[#292323] aspect-[4/3] flex items-center justify-center">
             <video
               ref={videoRef}
               className={`w-full h-full object-cover ${cameraActive ? "block" : "hidden"}`}
@@ -150,7 +150,7 @@ export function QrScannerModal({ open, onClose, onDetected }: QrScannerModalProp
                 Initializing camera... or upload a QR image below.
               </div>
             )}
-            <div className="pointer-events-none absolute inset-8 border-2 border-[#A98ACB] rounded-xl" />
+            <div className="pointer-events-none absolute inset-8 border-2 border-[#DFA6A5] rounded-xl" />
           </div>
           <canvas ref={canvasRef} className="hidden" />
 
@@ -161,12 +161,13 @@ export function QrScannerModal({ open, onClose, onDetected }: QrScannerModalProp
             </div>
           )}
 
-          <label className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-dashed border-[#A98ACB] bg-[#F3EFF8]/60 hover:bg-[#F3EFF8] text-[#6F3FA5] text-sm font-medium cursor-pointer transition-colors">
-            <Upload className="w-4 h-4" />
-            <span>Upload QR Code Image (PNG / JPG / SVG)</span>
+          <label className="flex min-h-[48px] items-center justify-center gap-2 w-full py-3 px-4 rounded-xl border border-dashed border-[#DFA6A5] bg-[#FFF9F7] hover:bg-[#F8E8E6] text-[#C77D83] text-sm font-medium cursor-pointer transition-colors">
+            <Upload className="w-4 h-4 shrink-0" />
+            <span>Take Photo or Upload QR Image</span>
             <input
               type="file"
               accept="image/*"
+              capture="environment"
               onChange={handleFileUpload}
               className="hidden"
             />

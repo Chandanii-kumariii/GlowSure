@@ -49,9 +49,9 @@ const ISSUE_OPTIONS = [
 
 const STATUS_BADGES: Record<string, string> = {
   NEW: "bg-amber-100 text-amber-900",
-  INVESTIGATING: "bg-[#F3EFF8] text-[#6F3FA5]",
+  INVESTIGATING: "bg-[#F8E8E6] text-[#C77D83]",
   CONFIRMED_FAKE: "bg-red-100 text-red-900",
-  DISMISSED: "bg-zinc-200 text-zinc-700",
+  DISMISSED: "bg-zinc-200 text-[#292323]",
 };
 
 function ReportFormAndFeed() {
@@ -184,14 +184,14 @@ function ReportFormAndFeed() {
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
       <Card className="lg:col-span-3 p-6 sm:p-7">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-[#F3EFF8] text-[#6F3FA5] border border-[#E7E0EE] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#F8E8E6] text-[#C77D83] border border-[#F0D8D6] flex items-center justify-center">
             <Flag className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="font-semibold text-lg text-[#201A25]">
+            <h2 className="font-semibold text-lg text-[#292323]">
               Submit Community Report
             </h2>
-            <p className="text-xs text-[#6F6875]">
+            <p className="text-xs text-[#8C7777]">
               Moderators review reports before they affect public seller scores. Contact info stays private.
             </p>
           </div>
@@ -272,7 +272,7 @@ function ReportFormAndFeed() {
               <select
                 value={platform}
                 onChange={(e) => setPlatform(e.target.value)}
-                className="w-full h-11 rounded-xl border border-[#E7E0EE] bg-[#F3EFF8]/45 px-3.5 text-sm text-[#201A25] focus:outline-none focus:ring-2 focus:ring-[#6F3FA5]"
+                className="w-full min-h-[44px] h-11 rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] px-3.5 text-base sm:text-sm text-[#292323] focus:outline-none focus:ring-2 focus:ring-[#C77D83]"
               >
                 <option value="Amazon">Amazon</option>
                 <option value="Nykaa">Nykaa</option>
@@ -302,17 +302,16 @@ function ReportFormAndFeed() {
                 return (
                   <label
                     key={opt.id}
-                    className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${
-                      checked
-                        ? "border-[#6F3FA5] bg-[#F3EFF8] text-[#201A25]"
-                        : "border-[#E7E0EE] bg-white text-[#6F6875]"
-                    }`}
+                    className={`flex items-center gap-2.5 min-h-[44px] px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium cursor-pointer transition-colors ${checked
+                        ? "border-[#C77D83] bg-[#F8E8E6] text-[#292323]"
+                        : "border-[#F0D8D6] bg-white text-[#8C7777]"
+                      }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleTag(opt.id)}
-                      className="accent-[#6F3FA5] h-4 w-4"
+                      className="accent-[#C77D83] h-5 w-5 shrink-0"
                     />
                     {opt.label}
                   </label>
@@ -362,13 +361,13 @@ function ReportFormAndFeed() {
                 {photoUrls.map((url, idx) => (
                   <div
                     key={url}
-                    className="relative flex items-center gap-2 p-2 rounded-xl border border-[#E7E0EE] bg-[#F3EFF8]/45"
+                    className="relative flex items-center gap-2 p-2 rounded-xl border border-[#F0D8D6] bg-[#FFF9F7]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={url}
                       alt={`Uploaded evidence ${idx + 1}`}
-                      className="w-16 h-16 rounded-lg object-cover border border-[#E7E0EE]"
+                      className="w-16 h-16 rounded-lg object-cover border border-[#F0D8D6]"
                     />
                     <button
                       type="button"
@@ -382,14 +381,15 @@ function ReportFormAndFeed() {
               </div>
             )}
             {photoUrls.length < 3 && (
-              <label className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#A98ACB] bg-[#F3EFF8]/60 px-4 py-4 text-xs font-medium text-[#6F3FA5] hover:bg-[#F3EFF8] cursor-pointer transition-colors">
-                <Upload className="w-4 h-4 text-[#6F3FA5]" />
+              <label className="mt-1 flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#DFA6A5] bg-[#F8E8E6]/60 px-4 py-4 text-xs sm:text-sm font-medium text-[#C77D83] hover:bg-[#F8E8E6] cursor-pointer transition-colors">
+                <Upload className="w-4 h-4 text-[#C77D83] shrink-0" />
                 {uploadingPhoto
                   ? "Uploading photo..."
-                  : `Upload Photos (${photoUrls.length}/3 uploaded)`}
+                  : `Take Photo or Upload (${photoUrls.length}/3)`}
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
+                  capture="environment"
                   multiple
                   onChange={handlePhotoUpload}
                   className="hidden"
@@ -409,52 +409,53 @@ function ReportFormAndFeed() {
             />
           </div>
 
-          <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-            {submitting ? "Submitting Report..." : t.reportPage.submitBtn}
-          </Button>
+          <div className="sticky bottom-3 z-20 sm:static">
+            <Button type="submit" size="lg" className="w-full shadow-md sm:shadow-sm" disabled={submitting}>
+              {submitting ? "Submitting Report..." : t.reportPage.submitBtn}
+            </Button>
+          </div>
         </form>
       </Card>
 
       <div className="lg:col-span-2 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-[#201A25] flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-[#6F3FA5]" />
+          <h3 className="font-semibold text-[#292323] flex items-center gap-2">
+            <ShieldAlert className="w-4 h-4 text-[#C77D83]" />
             Community Report Feed
           </h3>
-          <span className="text-xs text-[#6F6875]">{reports.length} recent</span>
+          <span className="text-xs text-[#8C7777]">{reports.length} recent</span>
         </div>
 
-        <div className="rounded-xl bg-[#F3EFF8] border border-[#E7E0EE] p-3 text-xs text-[#6F6875] flex items-start gap-2">
-          <Info className="w-4 h-4 text-[#6F3FA5] shrink-0 mt-0.5" />
+        <div className="rounded-xl bg-[#F8E8E6] border border-[#F0D8D6] p-3 text-xs text-[#8C7777] flex items-start gap-2">
+          <Info className="w-4 h-4 text-[#C77D83] shrink-0 mt-0.5" />
           <span>{t.reportPage.communityBanner}</span>
         </div>
 
         {reports.length === 0 ? (
-          <Card className="p-6 text-center text-sm text-[#6F6875]">
+          <Card className="p-6 text-center text-sm text-[#8C7777]">
             No reports logged yet.
           </Card>
         ) : (
           reports.map((r) => (
             <Card key={r.id} className="p-4 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-mono font-semibold text-[#201A25]">
+                <span className="text-xs font-mono font-semibold text-[#292323]">
                   {r.case_number}
                 </span>
                 <span
-                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
-                    STATUS_BADGES[r.status] || "bg-zinc-100 text-zinc-700"
-                  }`}
+                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${STATUS_BADGES[r.status] || "bg-zinc-100 text-[#292323]"
+                    }`}
                 >
                   {r.status}
                 </span>
               </div>
-              <div className="text-[11px] font-semibold text-[#6F3FA5]">
+              <div className="text-[11px] font-semibold text-[#C77D83]">
                 Reported by community · {r.brand_name ? `${r.brand_name} · ` : ""}
                 {r.platform}
               </div>
-              <div className="font-semibold text-sm text-[#201A25]">{r.product_name}</div>
-              <div className="text-xs text-[#6F6875]">
-                Seller: <span className="font-medium text-[#201A25]">{r.seller_name}</span>
+              <div className="font-semibold text-sm text-[#292323]">{r.product_name}</div>
+              <div className="text-xs text-[#8C7777]">
+                Seller: <span className="font-medium text-[#292323]">{r.seller_name}</span>
                 {r.city ? ` (${r.city})` : ""}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -464,7 +465,7 @@ function ReportFormAndFeed() {
                   </Badge>
                 ))}
               </div>
-              <p className="text-xs text-[#6F6875] leading-relaxed">{r.description}</p>
+              <p className="text-xs text-[#8C7777] leading-relaxed">{r.description}</p>
               {r.photo_urls.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {r.photo_urls.map((url, idx) => (
@@ -473,7 +474,7 @@ function ReportFormAndFeed() {
                       href={url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#6F3FA5] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#C77D83] hover:underline"
                     >
                       <ImageIcon className="w-3.5 h-3.5" /> Photo {idx + 1}
                     </a>
@@ -492,22 +493,22 @@ export default function ReportPage() {
   const { t } = useI18n();
 
   return (
-    <div className="bg-[#F3EFF8]/45 min-h-[82vh] py-10">
+    <div className="bg-[#FFF9F7] min-h-[82vh] py-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="max-w-2xl space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E7E0EE] text-[#6F3FA5] text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#F0D8D6] text-[#C77D83] text-xs font-semibold">
             <ShieldAlert className="w-3.5 h-3.5" />
             Consumer Counterfeit &amp; Tampering Reports
           </div>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#201A25]">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#292323]">
             {t.reportPage.title}
           </h1>
-          <p className="text-sm sm:text-base text-[#6F6875]">{t.reportPage.subtitle}</p>
+          <p className="text-sm sm:text-base text-[#8C7777]">{t.reportPage.subtitle}</p>
         </div>
 
         <Suspense
           fallback={
-            <Card className="p-8 text-center text-sm text-[#6F6875]">Loading form...</Card>
+            <Card className="p-8 text-center text-sm text-[#8C7777]">Loading form...</Card>
           }
         >
           <ReportFormAndFeed />

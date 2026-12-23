@@ -59,7 +59,16 @@ async function main() {
     ],
   });
 
-  const demoHash = hashPassword("GlowSureDemo!2026");
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD?.trim();
+  if (!adminPassword) {
+    throw new Error(
+      "SEED_ADMIN_PASSWORD environment variable is required to seed the admin account (set it in .env)."
+    );
+  }
+  const adminHash = hashPassword(adminPassword);
+  const demoBrandHash = hashPassword(
+    process.env.SEED_DEMO_BRAND_PASSWORD?.trim() || "GlowSureDemo!2026"
+  );
 
   await prisma.user.createMany({
     data: [
@@ -69,7 +78,7 @@ async function main() {
         name: "Ananya Iyer (QA & Compliance)",
         role: "BRAND",
         brandId: "brand_vedabotanics",
-        passwordHash: demoHash,
+        passwordHash: demoBrandHash,
       },
       {
         id: "user_solis_admin",
@@ -77,7 +86,7 @@ async function main() {
         name: "Rohan Deshmukh (Head of Operations)",
         role: "BRAND",
         brandId: "brand_solisderma",
-        passwordHash: demoHash,
+        passwordHash: demoBrandHash,
       },
       {
         id: "user_glowsure_admin",
@@ -85,7 +94,7 @@ async function main() {
         name: "Kavya Menon (GlowSure Trust Admin)",
         role: "ADMIN",
         brandId: null,
-        passwordHash: demoHash,
+        passwordHash: adminHash,
       },
     ],
   });

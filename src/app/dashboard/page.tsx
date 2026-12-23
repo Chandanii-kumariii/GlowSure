@@ -442,7 +442,7 @@ export default function BrandDashboardPage() {
 
   if (sessionStatus === "loading") {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-sm text-zinc-500">
+      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-sm text-[#8C7777]">
         Checking session...
       </div>
     );
@@ -450,30 +450,30 @@ export default function BrandDashboardPage() {
 
   if (!session?.user) {
     return (
-      <div className="bg-[#F3EFF8]/45 min-h-[75vh] py-12">
+      <div className="bg-[#FFF9F7] min-h-[75vh] py-12">
         <div className="max-w-lg mx-auto px-4">
           <Card className="p-7 shadow-lg space-y-6">
             <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-[#6F3FA5] text-white flex items-center justify-center mx-auto shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-[#DFA6A5] text-white flex items-center justify-center mx-auto shadow-xs">
                 <Building2 className="w-6 h-6" />
               </div>
-              <h1 className="font-editorial text-2xl font-semibold text-[#201A25]">
+              <h1 className="font-editorial text-2xl font-semibold text-[#292323]">
                 Brand Dashboard
               </h1>
-              <p className="text-xs text-[#6F6875]">
+              <p className="text-xs text-[#8C7777]">
                 Manage skincare SKUs, mint 12-char Base32 QR batches, export CSV/PDF sheets, and view city scan analytics.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#F3EFF8] border border-[#E7E0EE]">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#F8E8E6] border border-[#F0D8D6]">
               <button
                 type="button"
                 onClick={() => {
                   setAuthMode("login");
                   setLoginError(null);
                 }}
-                className={`py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                  authMode === "login" ? "bg-[#6F3FA5] text-white" : "text-[#6F6875]"
+                className={`min-h-[44px] py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                  authMode === "login" ? "bg-[#DFA6A5] text-white" : "text-[#8C7777]"
                 }`}
               >
                 Sign In
@@ -484,8 +484,8 @@ export default function BrandDashboardPage() {
                   setAuthMode("signup");
                   setLoginError(null);
                 }}
-                className={`py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                  authMode === "signup" ? "bg-[#6F3FA5] text-white" : "text-[#6F6875]"
+                className={`min-h-[44px] py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                  authMode === "signup" ? "bg-[#DFA6A5] text-white" : "text-[#8C7777]"
                 }`}
               >
                 Register New Brand
@@ -546,25 +546,25 @@ export default function BrandDashboardPage() {
                 Continue with Google (Optional)
               </Button>
 
-              <div className="border-t border-[#E7E0EE] pt-4 space-y-2">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6875]">
+              <div className="border-t border-[#F0D8D6] pt-4 space-y-2">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7777]">
                   Instant Demo Brand Accounts
                 </div>
                 <button
                   type="button"
                   onClick={() => doLogin("compliance@vedabotanics.in", "GlowSureDemo!2026")}
-                  className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#E7E0EE] bg-[#F3EFF8]/50 hover:bg-[#F3EFF8] transition-colors cursor-pointer"
+                  className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] hover:bg-[#F8E8E6] transition-colors cursor-pointer"
                 >
-                  <div className="text-xs font-semibold text-[#201A25]">VedaBotanics Lab (BRAND)</div>
-                  <div className="text-[11px] text-[#6F6875]">compliance@vedabotanics.in</div>
+                  <div className="text-xs font-semibold text-[#292323]">VedaBotanics Lab (BRAND)</div>
+                  <div className="text-[11px] text-[#8C7777]">compliance@vedabotanics.in</div>
                 </button>
                 <button
                   type="button"
                   onClick={() => doLogin("qa@solisderma.in", "GlowSureDemo!2026")}
-                  className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#E7E0EE] bg-[#F3EFF8]/50 hover:bg-[#F3EFF8] transition-colors cursor-pointer"
+                  className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] hover:bg-[#F8E8E6] transition-colors cursor-pointer"
                 >
-                  <div className="text-xs font-semibold text-[#201A25]">Solis Derma India (BRAND)</div>
-                  <div className="text-[11px] text-[#6F6875]">qa@solisderma.in</div>
+                  <div className="text-xs font-semibold text-[#292323]">Solis Derma India (BRAND)</div>
+                  <div className="text-[11px] text-[#8C7777]">qa@solisderma.in</div>
                 </button>
               </div>
             </>
@@ -621,7 +621,7 @@ export default function BrandDashboardPage() {
 
   if (loadingPortal && !portalData) {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-sm text-zinc-500">
+      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-sm text-[#8C7777]">
         Loading brand dashboard...
       </div>
     );
@@ -648,12 +648,12 @@ export default function BrandDashboardPage() {
   ).length;
 
   return (
-    <div className="bg-[#F3EFF8]/40 min-h-[75vh] py-8">
+    <div className="bg-[#FFF9F7] min-h-[75vh] py-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-7">
       {/* Header */}
       <Card className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6F3FA5]">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C77D83]">
             <span>Brand Dashboard · {portalData.brand.cdscoLicense}</span>
             <Badge
               variant={
@@ -667,10 +667,10 @@ export default function BrandDashboardPage() {
               {portalData.brand.verifiedStatus}
             </Badge>
           </div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#201A25] mt-0.5">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#292323] mt-0.5">
             {portalData.brand.name}
           </h1>
-          <p className="text-xs text-[#6F6875] mt-0.5">
+          <p className="text-xs text-[#8C7777] mt-0.5">
             {session.user.name} · {portalData.brand.headquarters}
           </p>
         </div>
@@ -698,32 +698,32 @@ export default function BrandDashboardPage() {
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4 rounded-2xl">
-          <div className="text-xs text-[#6F6875] flex items-center gap-1.5">
-            <Package className="w-3.5 h-3.5 text-[#6F3FA5]" /> Total Codes Generated
+          <div className="text-xs text-[#8C7777] flex items-center gap-1.5">
+            <Package className="w-3.5 h-3.5 text-[#C77D83]" /> Total Codes Generated
           </div>
-          <div className="text-2xl font-bold text-[#201A25] mt-1">{totalUnits}</div>
-          <div className="text-[11px] text-[#6F6875]">{portalData.batches.length} batches</div>
+          <div className="text-2xl font-bold text-[#292323] mt-1">{totalUnits}</div>
+          <div className="text-[11px] text-[#8C7777]">{portalData.batches.length} batches</div>
         </Card>
         <Card className="p-4 rounded-2xl">
-          <div className="text-xs text-[#6F6875] flex items-center gap-1.5">
-            <Activity className="w-3.5 h-3.5 text-[#6F3FA5]" /> Total Scans
+          <div className="text-xs text-[#8C7777] flex items-center gap-1.5">
+            <Activity className="w-3.5 h-3.5 text-[#C77D83]" /> Total Scans
           </div>
-          <div className="text-2xl font-bold text-[#201A25] mt-1">{totalScans}</div>
-          <div className="text-[11px] text-[#6F6875]">Across all platforms</div>
+          <div className="text-2xl font-bold text-[#292323] mt-1">{totalScans}</div>
+          <div className="text-[11px] text-[#8C7777]">Across all platforms</div>
         </Card>
         <Card className="p-4 rounded-2xl">
-          <div className="text-xs text-[#6F6875] flex items-center gap-1.5">
+          <div className="text-xs text-[#8C7777] flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 text-amber-600" /> Duplicate-Scan Alerts
           </div>
           <div className="text-2xl font-bold text-amber-700 mt-1">{flaggedUnits}</div>
-          <div className="text-[11px] text-[#6F6875]">Possible cloned QRs</div>
+          <div className="text-[11px] text-[#8C7777]">Possible cloned QRs</div>
         </Card>
         <Card className="p-4 rounded-2xl">
-          <div className="text-xs text-[#6F6875] flex items-center gap-1.5">
+          <div className="text-xs text-[#8C7777] flex items-center gap-1.5">
             <ShieldAlert className="w-3.5 h-3.5 text-red-600" /> Fake Reports Received
           </div>
           <div className="text-2xl font-bold text-red-700 mt-1">{portalData.reports.length}</div>
-          <div className="text-[11px] text-[#6F6875]">{openReports} open/investigating</div>
+          <div className="text-[11px] text-[#8C7777]">{openReports} open/investigating</div>
         </Card>
       </div>
 
@@ -742,32 +742,32 @@ export default function BrandDashboardPage() {
         <TabsContent value="analytics" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="p-5 space-y-3">
-              <h3 className="font-semibold text-sm text-[#201A25]">Scans per Batch</h3>
+              <h3 className="font-semibold text-sm text-[#292323]">Scans per Batch</h3>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={portalData.analytics.scansPerBatch}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E7E0EE" />
-                    <XAxis dataKey="batchCode" tick={{ fontSize: 11, fill: "#6F6875" }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#6F6875" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F0D8D6" />
+                    <XAxis dataKey="batchCode" tick={{ fontSize: 11, fill: "#8C7777" }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#8C7777" }} />
                     <Tooltip />
-                    <Bar dataKey="scans" name="Consumer Scans" fill="#6F3FA5" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="scans" name="Consumer Scans" fill="#C77D83" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </Card>
 
             <Card className="p-5 space-y-3">
-              <h3 className="font-semibold text-sm text-[#201A25]">
+              <h3 className="font-semibold text-sm text-[#292323]">
                 Scans by City / State (IP Geolocation)
               </h3>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={portalData.analytics.scansByCity} layout="vertical">
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E7E0EE" />
-                    <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "#6F6875" }} />
-                    <YAxis dataKey="location" type="category" width={130} tick={{ fontSize: 11, fill: "#6F6875" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F0D8D6" />
+                    <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "#8C7777" }} />
+                    <YAxis dataKey="location" type="category" width={130} tick={{ fontSize: 11, fill: "#8C7777" }} />
                     <Tooltip />
-                    <Bar dataKey="scans" name="Scans" fill="#A98ACB" radius={[0, 6, 6, 0]} />
+                    <Bar dataKey="scans" name="Scans" fill="#DFA6A5" radius={[0, 6, 6, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -775,12 +775,12 @@ export default function BrandDashboardPage() {
           </div>
 
           <Card className="p-6 space-y-4">
-            <div className="flex items-center gap-2 font-semibold text-zinc-900">
+            <div className="flex items-center gap-2 font-semibold text-[#292323]">
               <AlertTriangle className="w-5 h-5 text-amber-600" />
               Cloning &amp; Abnormal Scan Alerts ({portalData.analytics.clonedAlerts.length})
             </div>
             {portalData.analytics.clonedAlerts.length === 0 ? (
-              <p className="text-xs text-zinc-500">No abnormal duplicate-scan alerts detected.</p>
+              <p className="text-xs text-[#8C7777]">No abnormal duplicate-scan alerts detected.</p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {portalData.analytics.clonedAlerts.map((alert) => (
@@ -792,10 +792,10 @@ export default function BrandDashboardPage() {
                       <div className="font-mono text-xs font-bold text-amber-950">
                         {alert.serialCode}
                       </div>
-                      <div className="text-xs text-zinc-800 font-medium">
+                      <div className="text-xs text-[#292323] font-medium">
                         {alert.productName} ({alert.batchCode})
                       </div>
-                      <div className="text-[11px] text-zinc-600">
+                      <div className="text-[11px] text-[#8C7777]">
                         Channel: {alert.channelAllocation}
                       </div>
                     </div>
@@ -811,8 +811,8 @@ export default function BrandDashboardPage() {
         <TabsContent value="mint" className="space-y-6">
           <Card className="p-6">
             <div className="flex items-center gap-2 mb-5">
-              <PlusCircle className="w-5 h-5 text-[#6F3FA5]" />
-              <h2 className="font-semibold text-lg text-[#201A25]">
+              <PlusCircle className="w-5 h-5 text-[#C77D83]" />
+              <h2 className="font-semibold text-lg text-[#292323]">
                 Create Batch &amp; Generate 12-Char Base32 + Checksum QR Codes
               </h2>
             </div>
@@ -835,7 +835,7 @@ export default function BrandDashboardPage() {
                       const prod = portalData.products.find((p) => p.id === nextId);
                       if (prod) setMrpInr(prod.mrpInr);
                     }}
-                    className="w-full h-10 rounded-xl border border-[#E7E0EE] bg-[#F3EFF8]/45 px-3.5 text-sm text-[#201A25]"
+                    className="w-full min-h-[44px] h-11 rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] px-3.5 text-base sm:text-sm text-[#292323]"
                   >
                     {portalData.products.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -857,7 +857,7 @@ export default function BrandDashboardPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
                   <Label>Mfg. Date *</Label>
                   <Input type="date" required value={mfgDate} onChange={(e) => setMfgDate(e.target.value)} />
@@ -928,25 +928,25 @@ export default function BrandDashboardPage() {
                 {newlyMinted.units.slice(0, 12).map((u) => (
                   <div
                     key={u.id}
-                    className="rounded-2xl border border-[#E7E0EE] bg-[#F3EFF8]/50 p-4 flex items-center gap-3.5"
+                    className="rounded-2xl border border-[#F0D8D6] bg-[#FFF9F7] p-4 flex items-center gap-3.5"
                   >
                     <img
                       src={`/api/qr?code=${encodeURIComponent(u.serialCode)}`}
                       alt={`QR ${u.serialCode}`}
-                      className="w-20 h-20 rounded-lg bg-white p-1 border border-[#E7E0EE]"
+                      className="w-20 h-20 rounded-lg bg-white p-1 border border-[#F0D8D6]"
                     />
                     <div className="min-w-0 space-y-1 text-xs">
-                      <div className="font-mono font-bold text-[#201A25] truncate">
+                      <div className="font-mono font-bold text-[#292323] truncate">
                         {u.serialCode}
                       </div>
-                      <div className="text-[#6F6875]">
-                        PIN: <span className="font-mono font-semibold text-[#201A25]">{u.tamperPin}</span>
+                      <div className="text-[#8C7777]">
+                        PIN: <span className="font-mono font-semibold text-[#292323]">{u.tamperPin}</span>
                       </div>
                       <div className="flex items-center gap-2 pt-1">
                         <Link
                           href={`/v/${encodeURIComponent(u.serialCode)}?sig=${encodeURIComponent(u.hmacSig)}`}
                           target="_blank"
-                          className="text-[#6F3FA5] font-semibold hover:underline inline-flex items-center gap-1"
+                          className="text-[#C77D83] font-semibold hover:underline inline-flex items-center gap-1"
                         >
                           Test Scan <ExternalLink className="w-3 h-3" />
                         </Link>
@@ -958,10 +958,51 @@ export default function BrandDashboardPage() {
             </Card>
           )}
 
-          <Card className="overflow-hidden">
+          <div className="space-y-3 sm:hidden">
+            {portalData.batches.map((b) => (
+              <Card key={b.id} className="p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono font-semibold text-sm text-[#292323]">{b.batch_code}</span>
+                  <Badge variant={b.status === "recalled" ? "destructive" : "success"}>
+                    {b.status.toUpperCase()}
+                  </Badge>
+                </div>
+                <div className="text-sm font-medium text-[#292323]">{b.product_name}</div>
+                <div className="text-xs text-[#8C7777]">
+                  MRP ₹{b.mrp_inr} · Mfg: {b.mfg_date} · Exp: {b.expiry_date}
+                </div>
+                <div className="text-xs text-[#292323]">
+                  {b.total_units} units · {b.total_scans} scans
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <Button variant="outline" size="sm" asChild>
+                    <a href={`/api/brand/batches/${b.id}/csv`} download>
+                      <FileSpreadsheet className="w-3.5 h-3.5" /> CSV
+                    </a>
+                  </Button>
+                  <Button variant="outline" size="sm" asChild>
+                    <a href={`/api/brand/batches/${b.id}/pdf`} download>
+                      <FileDown className="w-3.5 h-3.5" /> PDF
+                    </a>
+                  </Button>
+                  {b.status === "active" ? (
+                    <Button type="button" variant="destructive" size="sm" onClick={() => handleBatchStatusChange(b, "recalled")}>
+                      Recall
+                    </Button>
+                  ) : (
+                    <Button type="button" variant="secondary" size="sm" onClick={() => handleBatchStatusChange(b, "active")}>
+                      Restore
+                    </Button>
+                  )}
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="hidden sm:block overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#F3EFF8]/65 border-b border-[#E7E0EE] text-xs uppercase text-[#6F6875]">
+                <thead className="bg-[#F8E8E6]/65 border-b border-[#F0D8D6] text-xs uppercase text-[#8C7777]">
                   <tr>
                     <th className="px-5 py-3.5">Batch</th>
                     <th className="px-5 py-3.5">Product</th>
@@ -971,21 +1012,21 @@ export default function BrandDashboardPage() {
                     <th className="px-5 py-3.5">Exports &amp; Recall</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7E0EE]">
+                <tbody className="divide-y divide-[#F0D8D6]">
                   {portalData.batches.map((b) => (
-                    <tr key={b.id} className="hover:bg-[#F3EFF8]/35">
-                      <td className="px-5 py-3.5 font-mono font-semibold text-[#201A25]">
+                    <tr key={b.id} className="hover:bg-[#F8E8E6]/35">
+                      <td className="px-5 py-3.5 font-mono font-semibold text-[#292323]">
                         {b.batch_code}
                       </td>
                       <td className="px-5 py-3.5">
-                        <div className="font-medium text-[#201A25]">{b.product_name}</div>
-                        <div className="text-xs text-[#6F6875]">MRP ₹{b.mrp_inr}</div>
+                        <div className="font-medium text-[#292323]">{b.product_name}</div>
+                        <div className="text-xs text-[#8C7777]">MRP ₹{b.mrp_inr}</div>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-[#6F6875]">
+                      <td className="px-5 py-3.5 text-xs text-[#8C7777]">
                         <div>Mfg: {b.mfg_date}</div>
                         <div>Exp: {b.expiry_date}</div>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-[#201A25]">
+                      <td className="px-5 py-3.5 text-xs text-[#292323]">
                         <div>{b.total_units} units</div>
                         <div>{b.total_scans} scans</div>
                       </td>
@@ -998,14 +1039,14 @@ export default function BrandDashboardPage() {
                         <a
                           href={`/api/brand/batches/${b.id}/csv`}
                           download
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#6F6875] hover:text-[#201A25]"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#8C7777] hover:text-[#292323]"
                         >
                           <FileSpreadsheet className="w-3.5 h-3.5" /> CSV
                         </a>
                         <a
                           href={`/api/brand/batches/${b.id}/pdf`}
                           download
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#6F3FA5] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#C77D83] hover:underline"
                         >
                           <FileDown className="w-3.5 h-3.5" /> PDF
                         </a>
@@ -1021,7 +1062,7 @@ export default function BrandDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleBatchStatusChange(b, "active")}
-                            className="text-xs font-semibold text-[#6F3FA5] hover:underline cursor-pointer"
+                            className="text-xs font-semibold text-[#C77D83] hover:underline cursor-pointer"
                           >
                             Restore
                           </button>
@@ -1038,8 +1079,8 @@ export default function BrandDashboardPage() {
         {/* Tab: Products CRUD */}
         <TabsContent value="products" className="space-y-6">
           <Card className="p-6 space-y-4">
-            <h3 className="font-semibold text-lg text-[#201A25]">Add Skincare Product</h3>
-            {prodMsg && <p className="text-xs text-[#6F3FA5] font-medium">{prodMsg}</p>}
+            <h3 className="font-semibold text-lg text-[#292323]">Add Skincare Product</h3>
+            {prodMsg && <p className="text-xs text-[#C77D83] font-medium">{prodMsg}</p>}
             <form onSubmit={handleCreateProduct} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
@@ -1055,7 +1096,7 @@ export default function BrandDashboardPage() {
                   <Input required value={newProdCategory} onChange={(e) => setNewProdCategory(e.target.value)} placeholder="Serum / Sunscreen" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
                   <Label>Net Volume *</Label>
                   <Input required value={newProdVolume} onChange={(e) => setNewProdVolume(e.target.value)} placeholder="30 ml" />
@@ -1081,14 +1122,14 @@ export default function BrandDashboardPage() {
             {portalData.products.map((p) => (
               <Card key={p.id} className="p-5 flex items-start justify-between gap-4 rounded-2xl">
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold uppercase text-[#6F3FA5]">
+                  <div className="text-xs font-semibold uppercase text-[#C77D83]">
                     {p.category} · {p.volumeMl}
                   </div>
-                  <div className="font-semibold text-[#201A25]">{p.name}</div>
-                  <div className="text-xs text-[#6F6875] font-mono">
+                  <div className="font-semibold text-[#292323]">{p.name}</div>
+                  <div className="text-xs text-[#8C7777] font-mono">
                     SKU: {p.sku} · CDSCO: {p.cdscoRegNo}
                   </div>
-                  <div className="text-sm font-bold text-[#6F3FA5] pt-1">₹{p.mrpInr}</div>
+                  <div className="text-sm font-bold text-[#C77D83] pt-1">₹{p.mrpInr}</div>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <Button variant="outline" size="icon" onClick={() => handleEditProductMrp(p)} title="Edit MRP">
@@ -1105,10 +1146,44 @@ export default function BrandDashboardPage() {
 
         {/* Tab: Unit QR Registry */}
         <TabsContent value="units">
-          <Card className="overflow-hidden">
+          <div className="space-y-3 sm:hidden">
+            {portalData.units.map((u) => (
+              <Card key={u.id} className="p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-[#292323] break-all">
+                    {u.serial_code}
+                  </span>
+                  <Badge variant={u.status === "flagged_cloned" ? "warning" : "success"}>
+                    {u.scan_count} scans · {u.status}
+                  </Badge>
+                </div>
+                <div className="text-xs font-medium text-[#292323]">{u.product_name}</div>
+                <div className="text-xs text-[#8C7777]">
+                  Batch {u.batch_code} · PIN <span className="font-mono">{u.tamper_pin}</span> · {u.channel_allocation}
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="w-full"
+                  onClick={() =>
+                    setPreviewUnit({
+                      serialCode: u.serial_code,
+                      hmacSig: u.hmac_sig,
+                      tamperPin: u.tamper_pin,
+                      productName: u.product_name,
+                    })
+                  }
+                >
+                  <QrCode className="w-3.5 h-3.5" /> View QR
+                </Button>
+              </Card>
+            ))}
+          </div>
+          <Card className="hidden sm:block overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#F3EFF8]/65 border-b border-[#E7E0EE] text-xs uppercase text-[#6F6875]">
+                <thead className="bg-[#F8E8E6]/65 border-b border-[#F0D8D6] text-xs uppercase text-[#8C7777]">
                   <tr>
                     <th className="px-5 py-3.5">Unit Code</th>
                     <th className="px-5 py-3.5">Batch &amp; Product</th>
@@ -1118,18 +1193,18 @@ export default function BrandDashboardPage() {
                     <th className="px-5 py-3.5">QR Code</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7E0EE]">
+                <tbody className="divide-y divide-[#F0D8D6]">
                   {portalData.units.map((u) => (
-                    <tr key={u.id} className="hover:bg-[#F3EFF8]/35">
-                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#201A25]">
+                    <tr key={u.id} className="hover:bg-[#F8E8E6]/35">
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#292323]">
                         {u.serial_code}
                       </td>
                       <td className="px-5 py-3.5 text-xs">
-                        <div className="font-medium text-[#201A25]">{u.product_name}</div>
-                        <div className="text-[#6F6875] font-mono">{u.batch_code}</div>
+                        <div className="font-medium text-[#292323]">{u.product_name}</div>
+                        <div className="text-[#8C7777] font-mono">{u.batch_code}</div>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-[#201A25]">{u.channel_allocation}</td>
-                      <td className="px-5 py-3.5 font-mono text-xs text-[#201A25]">{u.tamper_pin}</td>
+                      <td className="px-5 py-3.5 text-xs text-[#292323]">{u.channel_allocation}</td>
+                      <td className="px-5 py-3.5 font-mono text-xs text-[#292323]">{u.tamper_pin}</td>
                       <td className="px-5 py-3.5 text-xs">
                         <Badge variant={u.status === "flagged_cloned" ? "warning" : "success"}>
                           {u.scan_count} scans · {u.status}
@@ -1146,7 +1221,7 @@ export default function BrandDashboardPage() {
                               productName: u.product_name,
                             })
                           }
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#6F3FA5] hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#C77D83] hover:underline cursor-pointer"
                         >
                           <QrCode className="w-3.5 h-3.5" /> View QR
                         </button>
@@ -1162,7 +1237,7 @@ export default function BrandDashboardPage() {
         {/* Tab: Reports */}
         <TabsContent value="reports" className="space-y-4">
           {portalData.reports.length === 0 ? (
-            <Card className="p-8 text-center text-sm text-zinc-500">
+            <Card className="p-8 text-center text-sm text-[#8C7777]">
               No counterfeit reports filed against {portalData.brand.name}.
             </Card>
           ) : (
@@ -1173,7 +1248,7 @@ export default function BrandDashboardPage() {
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-zinc-800">{r.case_number}</span>
+                    <span className="font-mono text-xs font-bold text-[#292323]">{r.case_number}</span>
                     <Badge variant="outline">{r.platform}</Badge>
                     {r.brand_notified_at && (
                       <Badge variant="warning">
@@ -1181,19 +1256,19 @@ export default function BrandDashboardPage() {
                       </Badge>
                     )}
                     {r.serial_code && (
-                      <span className="font-mono text-xs text-zinc-600">{r.serial_code}</span>
+                      <span className="font-mono text-xs text-[#8C7777]">{r.serial_code}</span>
                     )}
                   </div>
-                  <div className="font-semibold text-sm text-zinc-900">
+                  <div className="font-semibold text-sm text-[#292323]">
                     {r.product_name} — Seller: {r.seller_name} ({r.city} {r.pincode})
                   </div>
-                  <p className="text-xs text-zinc-600">{r.description}</p>
+                  <p className="text-xs text-[#8C7777]">{r.description}</p>
                   {r.photo_url && (
                       <a
                       href={r.photo_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-block text-xs font-semibold text-[#6F3FA5] hover:underline"
+                      className="inline-block text-xs font-semibold text-[#C77D83] hover:underline"
                     >
                       View Uploaded Photo Evidence →
                     </a>
@@ -1205,7 +1280,7 @@ export default function BrandDashboardPage() {
                   onChange={(e) =>
                     handleReportStatusChange(r.id, e.target.value as BrandReport["status"])
                   }
-                  className="rounded-xl border border-[#E7E0EE] bg-[#F3EFF8]/45 px-3 py-2 text-xs font-semibold text-[#201A25] shrink-0"
+                  className="min-h-[44px] w-full md:w-auto rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] px-3 py-2 text-base sm:text-xs font-semibold text-[#292323] shrink-0"
                 >
                   <option value="NEW">NEW</option>
                   <option value="INVESTIGATING">INVESTIGATING</option>
@@ -1220,7 +1295,7 @@ export default function BrandDashboardPage() {
         {/* Tab: Brand Profile */}
         <TabsContent value="profile">
           <Card className="p-6 max-w-2xl space-y-4">
-            <h3 className="font-semibold text-lg text-zinc-900">Brand Profile &amp; Verification</h3>
+            <h3 className="font-semibold text-lg text-[#292323]">Brand Profile &amp; Verification</h3>
             {profSaved && (
               <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900">
                 Brand profile saved.
@@ -1273,21 +1348,21 @@ export default function BrandDashboardPage() {
           </DialogHeader>
           {previewUnit && (
             <div className="space-y-4">
-              <div className="bg-[#F3EFF8]/55 border border-[#E7E0EE] rounded-2xl p-5 flex flex-col items-center text-center space-y-3">
+              <div className="bg-[#F8E8E6]/55 border border-[#F0D8D6] rounded-2xl p-5 flex flex-col items-center text-center space-y-3">
                 <img
                   src={`/api/qr?code=${encodeURIComponent(previewUnit.serialCode)}`}
                   alt={previewUnit.serialCode}
-                  className="w-48 h-48 rounded-xl bg-white p-2 border border-[#E7E0EE]"
+                  className="w-48 h-48 rounded-xl bg-white p-2 border border-[#F0D8D6]"
                 />
                 <div>
-                  <div className="font-mono text-sm font-bold text-[#201A25]">
+                  <div className="font-mono text-sm font-bold text-[#292323]">
                     {previewUnit.serialCode}
                   </div>
                   {previewUnit.productName && (
-                    <div className="text-xs text-[#6F6875] mt-0.5">{previewUnit.productName}</div>
+                    <div className="text-xs text-[#8C7777] mt-0.5">{previewUnit.productName}</div>
                   )}
-                  <div className="text-xs text-[#6F6875] mt-1">
-                    Scratch PIN: <span className="font-mono font-semibold text-[#201A25]">{previewUnit.tamperPin}</span>
+                  <div className="text-xs text-[#8C7777] mt-1">
+                    Scratch PIN: <span className="font-mono font-semibold text-[#292323]">{previewUnit.tamperPin}</span>
                   </div>
                 </div>
               </div>

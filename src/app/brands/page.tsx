@@ -83,30 +83,30 @@ export default function BrandsPage() {
   );
 
   return (
-    <div className="bg-[#F3EFF8]/45 min-h-[75vh] py-10">
+    <div className="bg-[#FFF9F7] min-h-[75vh] py-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#6F3FA5]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C77D83]">
               <ShieldCheck className="w-4 h-4" />
               Verified Brand &amp; CDSCO Registry
             </div>
-            <h1 className="font-editorial text-3xl font-semibold text-[#201A25] mt-1">
+            <h1 className="font-editorial text-3xl font-semibold text-[#292323] mt-1">
               Verified Skincare Brands in India
             </h1>
-            <p className="text-sm text-[#6F6875] mt-1 max-w-2xl">
+            <p className="text-sm text-[#8C7777] mt-1 max-w-2xl">
               Inspect official CDSCO licenses, authorized retail channels, registered products, and active batch safety recalls before purchasing.
             </p>
           </div>
 
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 text-[#A98ACB] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#DFA6A5] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search brand, product, or CDSCO ID..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E7E0EE] bg-white text-sm text-[#201A25] placeholder:text-[#6F6875]/70 focus:outline-none focus:ring-2 focus:ring-[#6F3FA5]"
+              className="w-full min-h-[44px] h-11 pl-10 pr-4 py-2.5 rounded-xl border border-[#F0D8D6] bg-white text-base sm:text-sm text-[#292323] placeholder:text-[#8C7777]/70 focus:outline-none focus:ring-2 focus:ring-[#C77D83]"
             />
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function BrandsPage() {
                       Batch {rec.batch_code}
                     </span>
                   </div>
-                  <div className="font-semibold text-[#201A25]">
+                  <div className="font-semibold text-[#292323]">
                     {rec.brand_name} — {rec.product_name}
                   </div>
                   <p className="text-xs text-red-900 leading-relaxed">{rec.recall_reason}</p>
@@ -147,9 +147,9 @@ export default function BrandsPage() {
 
         {/* Brands List */}
         {loading ? (
-          <div className="text-sm text-[#6F6875] py-12 text-center">Loading verified brands...</div>
+          <div className="text-sm text-[#8C7777] py-12 text-center">Loading verified brands...</div>
         ) : filtered.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-[#E7E0EE] p-8 text-center text-sm text-[#6F6875]">
+          <div className="bg-white rounded-2xl border border-[#F0D8D6] p-8 text-center text-sm text-[#8C7777]">
             No brands or products matched &ldquo;{query}&rdquo;.
           </div>
         ) : (
@@ -157,57 +157,57 @@ export default function BrandsPage() {
             {filtered.map((brand) => (
               <div
                 key={brand.id}
-                className="bg-white rounded-3xl border border-[#E7E0EE] p-6 shadow-[0_6px_28px_-6px_rgba(111,63,165,0.08)] space-y-5"
+                className="bg-white rounded-2xl border border-[#F0D8D6] p-6 shadow-[0_6px_28px_-6px_rgba(111,63,165,0.08)] space-y-5"
               >
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#E7E0EE]">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#F0D8D6]">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-editorial text-2xl font-semibold text-[#201A25]">
+                      <h2 className="font-editorial text-2xl font-semibold text-[#292323]">
                         {brand.name}
                       </h2>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F3EFF8] text-[#6F3FA5] border border-[#E7E0EE]">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F8E8E6] text-[#C77D83] border border-[#F0D8D6]">
                         <CheckCircle2 className="w-3.5 h-3.5" /> GlowSure Verified
                       </span>
                       {brand.bisCertified && (
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#F3EFF8]/60 text-[#6F6875]">
+                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#F8E8E6]/60 text-[#8C7777]">
                           BIS IS 4707 Compliant
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-[#6F6875]">{brand.tagline}</p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#6F6875] pt-1">
+                    <p className="text-sm text-[#8C7777]">{brand.tagline}</p>
+                    <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#8C7777] pt-1">
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#A98ACB]" /> {brand.headquarters}
+                        <MapPin className="w-3.5 h-3.5 text-[#DFA6A5]" /> {brand.headquarters}
                       </span>
                       <span>
-                        CDSCO: <strong className="text-[#201A25]">{brand.cdscoLicense}</strong>
+                        CDSCO: <strong className="text-[#292323]">{brand.cdscoLicense}</strong>
                       </span>
                       <span>Support: {brand.supportEmail}</span>
                     </div>
                   </div>
 
                   <div className="flex gap-3 shrink-0">
-                    <div className="rounded-2xl bg-[#F3EFF8] border border-[#E7E0EE] px-4 py-2.5 text-center">
-                      <div className="text-lg font-bold text-[#201A25]">{brand.totalBatches}</div>
-                      <div className="text-[11px] text-[#6F6875]">Batches</div>
+                    <div className="rounded-2xl bg-[#F8E8E6] border border-[#F0D8D6] px-4 py-2.5 text-center">
+                      <div className="text-lg font-bold text-[#292323]">{brand.totalBatches}</div>
+                      <div className="text-[11px] text-[#8C7777]">Batches</div>
                     </div>
-                    <div className="rounded-2xl bg-[#F3EFF8] border border-[#E7E0EE] px-4 py-2.5 text-center">
-                      <div className="text-lg font-bold text-[#6F3FA5]">{brand.totalUnits}</div>
-                      <div className="text-[11px] text-[#6F6875]">QR Units</div>
+                    <div className="rounded-2xl bg-[#F8E8E6] border border-[#F0D8D6] px-4 py-2.5 text-center">
+                      <div className="text-lg font-bold text-[#C77D83]">{brand.totalUnits}</div>
+                      <div className="text-[11px] text-[#8C7777]">QR Units</div>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-xs font-semibold text-[#201A25] flex items-center gap-1.5 mb-2">
-                    <Store className="w-3.5 h-3.5 text-[#6F3FA5]" />
+                  <div className="text-xs font-semibold text-[#292323] flex items-center gap-1.5 mb-2">
+                    <Store className="w-3.5 h-3.5 text-[#C77D83]" />
                     Official Authorized Channels
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {brand.authorizedChannels.map((ch) => (
                       <span
                         key={ch}
-                        className="text-xs px-3 py-1 rounded-xl bg-[#F3EFF8]/60 border border-[#E7E0EE] text-[#201A25]"
+                        className="text-xs px-3 py-1 rounded-xl bg-[#F8E8E6]/60 border border-[#F0D8D6] text-[#292323]"
                       >
                         {ch}
                       </span>
@@ -216,37 +216,37 @@ export default function BrandsPage() {
                 </div>
 
                 <div>
-                  <div className="text-xs font-semibold text-[#201A25] flex items-center gap-1.5 mb-3">
-                    <Droplets className="w-3.5 h-3.5 text-[#6F3FA5]" />
+                  <div className="text-xs font-semibold text-[#292323] flex items-center gap-1.5 mb-3">
+                    <Droplets className="w-3.5 h-3.5 text-[#C77D83]" />
                     Verified Skincare Products ({brand.products.length})
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     {brand.products.map((prod) => (
                       <div
                         key={prod.id}
-                        className="rounded-2xl border border-[#E7E0EE] bg-[#F3EFF8]/55 p-4 space-y-2 hover:bg-[#F3EFF8] transition-colors"
+                        className="rounded-2xl border border-[#F0D8D6] bg-[#F8E8E6]/55 p-4 space-y-2 hover:bg-[#F8E8E6] transition-colors"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6F3FA5]">
+                            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#C77D83]">
                               {prod.category} · {prod.volumeMl}
                             </div>
-                            <div className="font-semibold text-[#201A25] text-sm mt-0.5">
+                            <div className="font-semibold text-[#292323] text-sm mt-0.5">
                               {prod.name}
                             </div>
                           </div>
-                          <span className="text-sm font-bold text-[#6F3FA5] bg-white px-2.5 py-1 rounded-lg border border-[#E7E0EE] shrink-0">
+                          <span className="text-sm font-bold text-[#C77D83] bg-white px-2.5 py-1 rounded-lg border border-[#F0D8D6] shrink-0">
                             ₹{prod.mrpInr}
                           </span>
                         </div>
-                        <div className="text-[11px] text-[#6F6875]">
+                        <div className="text-[11px] text-[#8C7777]">
                           SKU: <span className="font-mono">{prod.sku}</span> · CDSCO: {prod.cdscoRegNo}
                         </div>
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {prod.keyIngredients.slice(0, 3).map((ing) => (
                             <span
                               key={ing}
-                              className="text-[10px] px-2.5 py-0.5 rounded-full bg-white text-[#6F3FA5] border border-[#E7E0EE] font-medium"
+                              className="text-[10px] px-2.5 py-0.5 rounded-full bg-white text-[#C77D83] border border-[#F0D8D6] font-medium"
                             >
                               {ing}
                             </span>

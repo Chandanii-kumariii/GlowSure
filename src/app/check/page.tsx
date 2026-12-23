@@ -61,9 +61,9 @@ const STATUS_STYLE: Record<
     badge: "warning",
   },
   UNKNOWN_BRAND_OR_FORMAT: {
-    bg: "bg-[#F3EFF8]",
-    border: "border-[#A98ACB]",
-    text: "text-[#201A25]",
+    bg: "bg-[#F8E8E6]",
+    border: "border-[#DFA6A5]",
+    text: "text-[#292323]",
     badge: "secondary",
   },
 };
@@ -185,17 +185,17 @@ export default function BatchCheckPage() {
   const verdictStyle = result ? STATUS_STYLE[result.status] : null;
 
   return (
-    <div className="bg-[#F3EFF8]/45 min-h-[82vh] py-10">
+    <div className="bg-[#FFF9F7] min-h-[82vh] py-10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E0EE] text-[#6F3FA5] text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#F0D8D6] text-[#C77D83] text-xs font-semibold">
             <CalendarClock className="w-3.5 h-3.5" />
             {t.checkPage.pill}
           </div>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#201A25]">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#292323]">
             {t.checkPage.title}
           </h1>
-          <p className="text-sm sm:text-base text-[#6F6875] max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#8C7777] max-w-2xl mx-auto">
             {t.checkPage.subtitle}
           </p>
         </div>
@@ -231,7 +231,7 @@ export default function BatchCheckPage() {
                     <select
                       value={selectedSlug}
                       onChange={(e) => setSelectedSlug(e.target.value)}
-                      className="w-full h-11 rounded-xl border border-[#E7E0EE] bg-white px-3.5 text-sm text-[#201A25] focus:outline-none focus:ring-2 focus:ring-[#6F3FA5]"
+                      className="w-full min-h-[44px] h-11 rounded-xl border border-[#F0D8D6] bg-white px-3.5 text-base sm:text-sm text-[#292323] focus:outline-none focus:ring-2 focus:ring-[#C77D83]"
                     >
                       {filteredRules.map((r) => (
                         <option key={r.id} value={r.brandSlug}>
@@ -252,13 +252,13 @@ export default function BatchCheckPage() {
                       className="font-mono text-base tracking-wide"
                     />
                     {activeRule && selectedSlug !== "__other__" && (
-                      <div className="text-xs text-[#6F6875] flex flex-wrap items-center gap-2">
+                      <div className="text-xs text-[#8C7777] flex flex-wrap items-center gap-2">
                         <span>
                           Sample format:{" "}
                           <button
                             type="button"
                             onClick={() => setBatchCode(activeRule.formatExample)}
-                            className="font-mono font-semibold text-[#6F3FA5] underline cursor-pointer"
+                            className="font-mono font-semibold text-[#C77D83] underline cursor-pointer"
                           >
                             {activeRule.formatExample}
                           </button>
@@ -285,8 +285,8 @@ export default function BatchCheckPage() {
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-[#E7E0EE] space-y-3">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-[#6F6875]">
+                <div className="pt-2 border-t border-[#F0D8D6] space-y-3">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[#8C7777]">
                     {t.checkPage.optionalDates}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -308,16 +308,17 @@ export default function BatchCheckPage() {
                     </div>
                     <div>
                       <Label>{t.checkPage.photoLabel}</Label>
-                      <label className="mt-1 flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#A98ACB] bg-[#F3EFF8]/60 px-3 text-xs font-medium text-[#6F3FA5] hover:bg-[#F3EFF8]">
-                        <Upload className="w-4 h-4" />
+                      <label className="mt-1 flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#DFA6A5] bg-[#F8E8E6]/60 px-3 py-2.5 text-xs font-medium text-[#C77D83] hover:bg-[#F8E8E6]">
+                        <Upload className="w-4 h-4 shrink-0" />
                         {uploadingPhoto
                           ? "Uploading..."
                           : photoUrl
                             ? "Photo attached ✓"
-                            : "Upload batch photo"}
+                            : "Take / upload batch photo"}
                         <input
                           type="file"
                           accept="image/png,image/jpeg,image/webp"
+                          capture="environment"
                           onChange={handlePhotoUpload}
                           className="hidden"
                         />
@@ -332,13 +333,15 @@ export default function BatchCheckPage() {
                   </div>
                 )}
 
-                <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={checking}>
-                  {checking ? t.checkPage.checkingBtn : t.checkPage.checkBtn}
-                </Button>
+                <div className="sticky bottom-3 z-20 sm:static pt-1">
+                  <Button type="submit" size="lg" className="w-full sm:w-auto shadow-md sm:shadow-sm" disabled={checking}>
+                    {checking ? t.checkPage.checkingBtn : t.checkPage.checkBtn}
+                  </Button>
+                </div>
               </form>
 
-              <div className="rounded-xl bg-[#F3EFF8] border border-[#E7E0EE] p-3.5 text-xs text-[#6F6875] flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-[#6F3FA5] shrink-0 mt-0.5" />
+              <div className="rounded-xl bg-[#F8E8E6] border border-[#F0D8D6] p-3.5 text-xs text-[#8C7777] flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-[#C77D83] shrink-0 mt-0.5" />
                 <span>{t.checkPage.disclaimer}</span>
               </div>
             </Card>
@@ -359,18 +362,18 @@ export default function BatchCheckPage() {
                         <AlertTriangle className="w-9 h-9 text-amber-700 shrink-0" />
                       )}
                       {result.status === "UNKNOWN_BRAND_OR_FORMAT" && (
-                        <HelpCircle className="w-9 h-9 text-[#6F3FA5] shrink-0" />
+                        <HelpCircle className="w-9 h-9 text-[#C77D83] shrink-0" />
                       )}
                       <div>
-                        <Badge variant={verdictStyle.badge} className="mb-1.5">
+                        <Badge variant={verdictStyle.badge} className="mb-2 px-3.5 py-1 text-sm sm:text-base">
                           {t.checkPage.statuses[result.status]}
                         </Badge>
-                        <h2 className={`font-editorial text-2xl font-semibold ${verdictStyle.text}`}>
+                        <h2 className={`font-editorial text-xl sm:text-2xl font-semibold ${verdictStyle.text}`}>
                           {result.headline}
                         </h2>
                       </div>
                     </div>
-                    <span className="font-mono text-sm font-bold px-3 py-1.5 rounded-xl bg-white/80 border border-[#E7E0EE] text-[#201A25]">
+                    <span className="font-mono text-sm font-bold px-3 py-1.5 rounded-xl bg-white/80 border border-[#F0D8D6] text-[#292323] break-all">
                       {result.batchCode}
                     </span>
                   </div>
@@ -379,33 +382,33 @@ export default function BatchCheckPage() {
 
                 <div className="p-6 bg-white space-y-5">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="p-3.5 rounded-2xl bg-[#F3EFF8]/60 border border-[#E7E0EE]">
-                      <div className="text-[11px] uppercase tracking-wide text-[#6F6875]">Brand</div>
-                      <div className="font-semibold text-[#201A25] text-sm mt-0.5">
+                    <div className="p-3.5 rounded-2xl bg-[#F8E8E6]/60 border border-[#F0D8D6]">
+                      <div className="text-[11px] uppercase tracking-wide text-[#8C7777]">Brand</div>
+                      <div className="font-semibold text-[#292323] text-sm mt-0.5">
                         {result.brandName}
                       </div>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-[#F3EFF8]/60 border border-[#E7E0EE]">
-                      <div className="text-[11px] uppercase tracking-wide text-[#6F6875]">
+                    <div className="p-3.5 rounded-2xl bg-[#F8E8E6]/60 border border-[#F0D8D6]">
+                      <div className="text-[11px] uppercase tracking-wide text-[#8C7777]">
                         Decoded Mfg Date
                       </div>
-                      <div className="font-semibold text-[#201A25] text-sm mt-0.5">
+                      <div className="font-semibold text-[#292323] text-sm mt-0.5">
                         {result.decodedMfgDate || "Unavailable"}
                       </div>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-[#F3EFF8]/60 border border-[#E7E0EE]">
-                      <div className="text-[11px] uppercase tracking-wide text-[#6F6875]">
+                    <div className="p-3.5 rounded-2xl bg-[#F8E8E6]/60 border border-[#F0D8D6]">
+                      <div className="text-[11px] uppercase tracking-wide text-[#8C7777]">
                         Estimated Expiry
                       </div>
-                      <div className="font-semibold text-[#201A25] text-sm mt-0.5">
+                      <div className="font-semibold text-[#292323] text-sm mt-0.5">
                         {result.estimatedExpiryDate || "Unavailable"}
                       </div>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-[#F3EFF8]/60 border border-[#E7E0EE]">
-                      <div className="text-[11px] uppercase tracking-wide text-[#6F6875]">
+                    <div className="p-3.5 rounded-2xl bg-[#F8E8E6]/60 border border-[#F0D8D6]">
+                      <div className="text-[11px] uppercase tracking-wide text-[#8C7777]">
                         Time Remaining
                       </div>
-                      <div className="font-semibold text-[#201A25] text-sm mt-0.5">
+                      <div className="font-semibold text-[#292323] text-sm mt-0.5">
                         {result.monthsRemaining === null
                           ? "—"
                           : result.daysRemaining !== null && result.daysRemaining < 0
@@ -416,7 +419,7 @@ export default function BatchCheckPage() {
                   </div>
 
                   {result.dateConsistencyNote && (
-                    <div className="rounded-xl bg-[#F3EFF8] border border-[#E7E0EE] px-4 py-3 text-xs text-[#201A25]">
+                    <div className="rounded-xl bg-[#F8E8E6] border border-[#F0D8D6] px-4 py-3 text-xs text-[#292323]">
                       {result.dateConsistencyNote}
                     </div>
                   )}
@@ -428,33 +431,31 @@ export default function BatchCheckPage() {
                   )}
 
                   {photoUrl && (
-                    <div className="text-xs text-[#6F6875]">
-                      Attached pack snapshot:{" "}
-                      <a
-                        href={photoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#6F3FA5] font-semibold underline"
-                      >
-                        View uploaded photo
-                      </a>
+                    <div className="space-y-2">
+                      <div className="text-xs font-medium text-[#8C7777]">Attached pack snapshot:</div>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photoUrl}
+                        alt="Uploaded skincare batch pack"
+                        className="max-w-full w-48 max-h-48 object-cover rounded-xl border border-[#F0D8D6]"
+                      />
                     </div>
                   )}
 
-                  <div className="rounded-xl border border-[#E7E0EE] bg-white p-3.5 text-xs text-[#6F6875]">
+                  <div className="rounded-xl border border-[#F0D8D6] bg-white p-3.5 text-xs text-[#8C7777]">
                     <strong>Disclaimer:</strong> {result.disclaimer}
                   </div>
 
-                  <div className="flex flex-wrap gap-3 pt-1">
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
                     <Link
                       href={`/sellers`}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6F3FA5] hover:bg-[#5B318B] text-white text-xs font-semibold transition-colors"
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#DFA6A5] hover:bg-[#C77D83] text-white text-xs sm:text-sm font-semibold transition-colors"
                     >
                       Check Seller Trust Score <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <Link
                       href={`/report?batch=${encodeURIComponent(result.batchCode)}&brand=${encodeURIComponent(result.brandName)}`}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E7E0EE] bg-white hover:bg-[#F3EFF8] text-[#201A25] text-xs font-semibold transition-colors"
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#F0D8D6] bg-white hover:bg-[#F8E8E6] text-[#292323] text-xs sm:text-sm font-semibold transition-colors"
                     >
                       Report Suspicious Product
                     </Link>
@@ -467,10 +468,10 @@ export default function BatchCheckPage() {
           <TabsContent value="calculator">
             <Card className="p-6 sm:p-7 space-y-5">
               <div>
-                <h2 className="font-editorial text-2xl font-semibold text-[#201A25]">
+                <h2 className="font-editorial text-2xl font-semibold text-[#292323]">
                   {t.checkPage.calcTitle}
                 </h2>
-                <p className="text-sm text-[#6F6875] mt-1">{t.checkPage.calcSubtitle}</p>
+                <p className="text-sm text-[#8C7777] mt-1">{t.checkPage.calcSubtitle}</p>
               </div>
 
               <form onSubmit={handleCalculateExpiry} className="space-y-4">
@@ -531,18 +532,18 @@ export default function BatchCheckPage() {
                 >
                   <div className="text-lg font-bold">{calcOutput.headline}</div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-white/80 text-[#201A25]">
-                      <div className="text-[#6F6875]">Unopened Expiry</div>
+                    <div className="p-3 rounded-xl bg-white/80 text-[#292323]">
+                      <div className="text-[#8C7777]">Unopened Expiry</div>
                       <div className="font-semibold mt-0.5">{calcOutput.unopenedExpiryDate}</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-white/80 text-[#201A25]">
-                      <div className="text-[#6F6875]">PAO Cutoff</div>
+                    <div className="p-3 rounded-xl bg-white/80 text-[#292323]">
+                      <div className="text-[#8C7777]">PAO Cutoff</div>
                       <div className="font-semibold mt-0.5">
                         {calcOutput.paoExpiryDate || "Enter opened date"}
                       </div>
                     </div>
-                    <div className="p-3 rounded-xl bg-white/80 text-[#201A25]">
-                      <div className="text-[#6F6875]">Use-By Estimate</div>
+                    <div className="p-3 rounded-xl bg-white/80 text-[#292323]">
+                      <div className="text-[#8C7777]">Use-By Estimate</div>
                       <div className="font-semibold mt-0.5">{calcOutput.effectiveExpiryDate}</div>
                     </div>
                   </div>

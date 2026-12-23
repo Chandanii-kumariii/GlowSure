@@ -105,22 +105,22 @@ export default function AdminReportsQueuePage() {
   }
 
   if (sessionStatus === "loading") {
-    return <div className="p-16 text-center text-sm text-[#6F6875]">Checking session...</div>;
+    return <div className="p-16 text-center text-sm text-[#8C7777]">Checking session...</div>;
   }
 
   if (!session?.user) {
     return (
-      <div className="bg-[#F3EFF8]/45 min-h-[75vh] py-14">
+      <div className="bg-[#FFF9F7] min-h-[75vh] py-14">
         <div className="max-w-md mx-auto px-4">
           <Card className="p-7 space-y-5">
             <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-[#6F3FA5] text-white flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-2xl bg-[#DFA6A5] text-white flex items-center justify-center mx-auto">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h1 className="font-editorial text-2xl font-semibold text-[#201A25]">
+              <h1 className="font-editorial text-2xl font-semibold text-[#292323]">
                 Admin Moderation Queue
               </h1>
-              <p className="text-xs text-[#6F6875]">Sign in as ADMIN to review community reports.</p>
+              <p className="text-xs text-[#8C7777]">Sign in as ADMIN to review community reports.</p>
             </div>
             <form
               onSubmit={async (e) => {
@@ -139,21 +139,8 @@ export default function AdminReportsQueuePage() {
               </div>
               <Button type="submit" className="w-full">Sign In</Button>
             </form>
-            <div className="pt-3 border-t border-[#E7E0EE] text-center">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  signIn("credentials", {
-                    email: "admin@glowsure.in",
-                    password: "GlowSureDemo!2026",
-                    redirect: false,
-                  })
-                }
-              >
-                Use Demo Admin (admin@glowsure.in)
-              </Button>
+            <div className="pt-3 border-t border-[#F0D8D6] text-center text-xs text-[#8C7777]">
+              Use the admin credentials seeded from <code>SEED_ADMIN_PASSWORD</code>.
             </div>
           </Card>
         </div>
@@ -166,7 +153,7 @@ export default function AdminReportsQueuePage() {
       <div className="max-w-lg mx-auto px-4 py-14">
         <Card className="p-7 text-center space-y-4">
           <ShieldAlert className="w-10 h-10 text-red-700 mx-auto" />
-          <h1 className="font-editorial text-2xl font-semibold text-[#201A25]">Admin Access Required</h1>
+          <h1 className="font-editorial text-2xl font-semibold text-[#292323]">Admin Access Required</h1>
           <Button variant="outline" onClick={() => signOut()}>
             Sign Out
           </Button>
@@ -179,28 +166,28 @@ export default function AdminReportsQueuePage() {
     filterStatus === "ALL" ? reports : reports.filter((r) => r.status === filterStatus);
 
   return (
-    <div className="bg-[#F3EFF8]/45 min-h-[82vh] py-8">
+    <div className="bg-[#FFF9F7] min-h-[82vh] py-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6F3FA5] hover:underline mb-2"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C77D83] hover:underline mb-2"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Admin Console
             </Link>
-            <h1 className="font-editorial text-3xl font-semibold text-[#201A25]">
+            <h1 className="font-editorial text-3xl font-semibold text-[#292323]">
               Community Report Moderation Queue
             </h1>
-            <p className="text-sm text-[#6F6875]">
+            <p className="text-sm text-[#8C7777]">
               Only CONFIRMED_FAKE reports impact public seller trust scores.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="h-10 rounded-xl border border-[#E7E0EE] bg-white px-3 text-xs font-semibold text-[#201A25]"
+              className="min-h-[44px] h-11 rounded-xl border border-[#F0D8D6] bg-white px-3 text-base sm:text-xs font-semibold text-[#292323]"
             >
               <option value="ALL">All ({reports.length})</option>
               <option value="NEW">NEW</option>
@@ -226,16 +213,16 @@ export default function AdminReportsQueuePage() {
         )}
 
         {loading ? (
-          <Card className="p-8 text-center text-sm text-[#6F6875]">Loading moderation queue...</Card>
+          <Card className="p-8 text-center text-sm text-[#8C7777]">Loading moderation queue...</Card>
         ) : visibleReports.length === 0 ? (
-          <Card className="p-8 text-center text-sm text-[#6F6875]">No reports match this status.</Card>
+          <Card className="p-8 text-center text-sm text-[#8C7777]">No reports match this status.</Card>
         ) : (
           <div className="space-y-4">
             {visibleReports.map((r) => (
               <Card key={r.id} className="p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#201A25]">
+                    <span className="font-mono text-xs font-bold text-[#292323]">
                       {r.caseNumber}
                     </span>
                     <Badge variant="secondary">{r.brandName}</Badge>
@@ -252,17 +239,17 @@ export default function AdminReportsQueuePage() {
                       {r.status}
                     </Badge>
                   </div>
-                  <span className="text-xs text-[#6F6875]">
+                  <span className="text-xs text-[#8C7777]">
                     {new Date(r.createdAt).toLocaleString("en-IN")}
                   </span>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-sm font-semibold text-[#201A25]">
+                  <div className="text-sm font-semibold text-[#292323]">
                     {r.productName} {r.batchCode ? `· Batch ${r.batchCode}` : ""}
                   </div>
-                  <div className="text-xs text-[#6F6875]">
-                    Seller: <strong className="text-[#201A25]">{r.sellerName}</strong>{" "}
+                  <div className="text-xs text-[#8C7777]">
+                    Seller: <strong className="text-[#292323]">{r.sellerName}</strong>{" "}
                     {r.city ? `· ${r.city} ${r.pincode}` : ""}
                   </div>
                   <div className="flex flex-wrap gap-1.5 pt-1">
@@ -272,7 +259,7 @@ export default function AdminReportsQueuePage() {
                       </Badge>
                     ))}
                   </div>
-                  <p className="text-xs text-[#201A25] pt-1">{r.description}</p>
+                  <p className="text-xs text-[#292323] pt-1">{r.description}</p>
                   {r.photoUrls.length > 0 && (
                     <div className="flex flex-wrap gap-3 pt-1">
                       {r.photoUrls.map((url, idx) => (
@@ -281,7 +268,7 @@ export default function AdminReportsQueuePage() {
                           href={url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#6F3FA5] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#C77D83] hover:underline"
                         >
                           <ImageIcon className="w-3.5 h-3.5" /> Evidence Photo {idx + 1}
                         </a>
@@ -290,7 +277,7 @@ export default function AdminReportsQueuePage() {
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 pt-3 border-t border-[#E7E0EE] items-center">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 pt-3 border-t border-[#F0D8D6] items-center">
                   <div className="md:col-span-6">
                     <Input
                       value={notesDraft[r.id] ?? r.adminNotes ?? ""}
@@ -300,7 +287,7 @@ export default function AdminReportsQueuePage() {
                       placeholder="Moderator notes (why confirmed/dismissed)..."
                     />
                   </div>
-                  <div className="md:col-span-6 flex flex-wrap gap-2 justify-end">
+                  <div className="md:col-span-6 grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:justify-end">
                     <Button
                       type="button"
                       size="sm"

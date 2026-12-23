@@ -96,10 +96,10 @@ export async function verifyProductCode(
       );
       let verdict: VerificationVerdict = "authentic";
       let canonicalStatus: VerificationResponse["canonicalStatus"] = "GENUINE";
-      let headline = "GENUINE BATCH — Scan Unit QR for Full Anti-Clone Check";
-      let summary = `Batch ${batchOnly.batchCode} is a genuine production lot from ${batchOnly.brand.name}, manufactured on ${batchOnly.mfgDate}.`;
+      let headline = "Batch looks consistent in our records";
+      let summary = `Batch ${batchOnly.batchCode} matches a recorded lot from ${batchOnly.brand.name}, manufactured on ${batchOnly.mfgDate}.`;
       let advisory =
-        "For unit-level anti-counterfeit protection and scan history, scan the unique QR code on your bottle.";
+        "Guidance only — not proof of authenticity. For unit-level scan history, scan the unique QR code on your bottle.";
 
       if (batchOnly.status === "RECALLED" || batchOnly.status === "QUARANTINED") {
         verdict = "recalled";
@@ -110,10 +110,10 @@ export async function verifyProductCode(
           `Batch ${batchOnly.batchCode} has been recalled by ${batchOnly.brand.name}.`;
         advisory = `Stop using this product immediately and contact ${batchOnly.brand.supportEmail} for a free replacement.`;
       } else if (isExpired) {
-        headline = "GENUINE BATCH · EXPIRED";
+        headline = "Batch looks consistent in our records · EXPIRED";
         summary = `Batch ${batchOnly.batchCode} expired on ${batchOnly.expiryDate} (${freshnessLabel}).`;
         advisory =
-          "WARNING: Expired actives lose potency and may irritate skin. If sold with a tampered sticker, report the seller.";
+          "Guidance only — WARNING: Expired actives lose potency and may irritate skin. If sold with a tampered sticker, report the seller.";
       }
 
       return {
