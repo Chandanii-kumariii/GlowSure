@@ -323,6 +323,17 @@ export default function BatchCheckPage() {
                           className="hidden"
                         />
                       </label>
+                      <p className="mt-1.5 text-[11px] text-[#8C7777]">
+                        Uploaded photos and batch details are stored and may be
+                        moderated (see{" "}
+                        <Link
+                          href="/privacy"
+                          className="underline text-[#C77D83] hover:text-[#292323]"
+                        >
+                          Privacy Policy
+                        </Link>
+                        ).
+                      </p>
                     </div>
                   </div>
                 </div>

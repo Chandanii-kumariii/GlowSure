@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Flag,
@@ -396,6 +397,20 @@ function ReportFormAndFeed() {
                 />
               </label>
             )}
+            <p className="mt-2 text-xs text-[#8C7777] flex items-start gap-1.5">
+              <Info className="w-3.5 h-3.5 text-[#C77D83] shrink-0 mt-0.5" />
+              <span>
+                Note: Uploaded photos and report details are stored and reviewed
+                by moderators. See our{" "}
+                <Link
+                  href="/privacy"
+                  className="underline text-[#C77D83] hover:text-[#292323]"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                for deletion requests.
+              </span>
+            </p>
           </div>
 
           <div>

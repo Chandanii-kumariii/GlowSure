@@ -154,7 +154,7 @@ export function LandingClient({
                 <Sparkles className="w-3.5 h-3.5" />
                 {t.hero.pill}
               </div>
-              <h1 className="font-editorial text-[2rem] sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight text-[#292323] leading-[1.12]">
+              <h1 className="font-editorial text-[2rem] sm:text-5xl lg:text-[3.2rem] font-semibold tracking-tight text-[#292323] leading-[1.2]">
                 {t.hero.title}
               </h1>
               <p className="text-base sm:text-lg text-[#8C7777] leading-relaxed max-w-xl">

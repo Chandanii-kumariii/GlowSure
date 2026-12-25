@@ -59,45 +59,51 @@ async function main() {
     ],
   });
 
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD?.trim();
-  if (!adminPassword) {
-    throw new Error(
-      "SEED_ADMIN_PASSWORD environment variable is required to seed the admin account (set it in .env)."
+  if (process.env.NODE_ENV === "production") {
+    console.log(
+      "Skipping demo admin and brand account creation in production (NODE_ENV=production)."
     );
-  }
-  const adminHash = hashPassword(adminPassword);
-  const demoBrandHash = hashPassword(
-    process.env.SEED_DEMO_BRAND_PASSWORD?.trim() || "GlowSureDemo!2026"
-  );
+  } else {
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD?.trim();
+    if (!adminPassword) {
+      throw new Error(
+        "SEED_ADMIN_PASSWORD environment variable is required to seed demo accounts (set it in .env)."
+      );
+    }
+    const adminHash = hashPassword(adminPassword);
+    const demoBrandPassword =
+      process.env.SEED_DEMO_BRAND_PASSWORD?.trim() || adminPassword;
+    const demoBrandHash = hashPassword(demoBrandPassword);
 
-  await prisma.user.createMany({
-    data: [
-      {
-        id: "user_veda_admin",
-        email: "compliance@vedabotanics.in",
-        name: "Ananya Iyer (QA & Compliance)",
-        role: "BRAND",
-        brandId: "brand_vedabotanics",
-        passwordHash: demoBrandHash,
-      },
-      {
-        id: "user_solis_admin",
-        email: "qa@solisderma.in",
-        name: "Rohan Deshmukh (Head of Operations)",
-        role: "BRAND",
-        brandId: "brand_solisderma",
-        passwordHash: demoBrandHash,
-      },
-      {
-        id: "user_glowsure_admin",
-        email: "admin@glowsure.in",
-        name: "Kavya Menon (GlowSure Trust Admin)",
-        role: "ADMIN",
-        brandId: null,
-        passwordHash: adminHash,
-      },
-    ],
-  });
+    await prisma.user.createMany({
+      data: [
+        {
+          id: "user_veda_admin",
+          email: "compliance@vedabotanics.in",
+          name: "Ananya Iyer (QA & Compliance)",
+          role: "BRAND",
+          brandId: "brand_vedabotanics",
+          passwordHash: demoBrandHash,
+        },
+        {
+          id: "user_solis_admin",
+          email: "qa@solisderma.in",
+          name: "Rohan Deshmukh (Head of Operations)",
+          role: "BRAND",
+          brandId: "brand_solisderma",
+          passwordHash: demoBrandHash,
+        },
+        {
+          id: "user_glowsure_admin",
+          email: "admin@glowsure.in",
+          name: "Kavya Menon (GlowSure Trust Admin)",
+          role: "ADMIN",
+          brandId: null,
+          passwordHash: adminHash,
+        },
+      ],
+    });
+  }
 
   await prisma.product.createMany({
     data: [

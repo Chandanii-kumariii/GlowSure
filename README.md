@@ -109,7 +109,7 @@ npm run build
    - `NEXT_PUBLIC_APP_URL` (your production `https://<your-domain>.vercel.app`)
    - `NEXTAUTH_SECRET` (32+ byte random string)
    - `GLOWSURE_HMAC_SECRET` (32+ byte random string)
-   - `SEED_ADMIN_PASSWORD` (used only when running `npm run db:seed`)
+   - `SEED_ADMIN_PASSWORD` (for non-production `npm run db:seed` only; demo user seeding is skipped when `NODE_ENV=production`)
    - **Image Uploads (required on Vercel serverless filesystem):** set either `CLOUDINARY_CLOUD_NAME` + `CLOUDINARY_API_KEY` + `CLOUDINARY_API_SECRET` (or `CLOUDINARY_UPLOAD_PRESET`), **or** `S3_BUCKET` + `S3_REGION` + `S3_ACCESS_KEY_ID` + `S3_SECRET_ACCESS_KEY` (+ optional `S3_ENDPOINT`, `S3_PUBLIC_URL`).
    - *(Optional)* `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SEED_DEMO_BRAND_PASSWORD`.
 4. Deploy. Vercel runs `npm install` (`postinstall` runs `prisma generate`) and `npm run build` (`prisma generate && next build`).

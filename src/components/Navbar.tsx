@@ -61,18 +61,11 @@ export function Navbar() {
       desc: t.nav.reportDesc,
       icon: Flag,
     },
-    {
-      href: "/verify",
-      label: t.nav.verify,
-      desc: t.nav.verifyDesc,
-      icon: QrCode,
-    },
   ];
 
+  const isBrandQrActive = pathname.startsWith("/verify") || pathname.startsWith("/v/");
+
   function isFeatureActive(href: string) {
-    if (href === "/verify") {
-      return pathname.startsWith("/verify") || pathname.startsWith("/v/");
-    }
     if (href === "/check-link") {
       return pathname === "/check-link" || pathname.startsWith("/check-link/");
     }
@@ -152,17 +145,12 @@ export function Navbar() {
           <span className="w-9 h-9 rounded-xl bg-[#F8E8E6] border border-[#F0D8D6] text-[#C77D83] flex items-center justify-center transition-all duration-200 group-hover:bg-[#DFA6A5] group-hover:text-white">
             <ShieldCheck className="w-5 h-5" />
           </span>
-          <div className="flex items-baseline gap-2">
-            <span className="font-editorial text-2xl font-semibold tracking-tight text-[#292323]">
-              GlowSure
-            </span>
-            <span className="hidden sm:inline-block text-[10px] uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-[#FFF9F7] text-[#C77D83] border border-[#F0D8D6] font-semibold">
-              {t.brandTagline}
-            </span>
-          </div>
+          <span className="font-editorial text-2xl font-semibold tracking-tight text-[#292323]">
+            GlowSure
+          </span>
         </Link>
 
-        {/* Center: Minimal Navigation (Home + Explore Features button) */}
+        {/* Center: Minimal Navigation (Home + Explore Features + Brand QR) */}
         <nav className="hidden md:flex items-center justify-center gap-2">
           <Link
             href="/"
@@ -196,6 +184,19 @@ export function Navbar() {
               }`}
             />
           </button>
+
+          <Link
+            href="/verify"
+            onClick={() => handleNavClick("/verify")}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+              isBrandQrActive
+                ? "bg-[#F8E8E6] text-[#C77D83] font-semibold"
+                : "text-[#8C7777] hover:bg-[#F8E8E6]/50 hover:text-[#292323]"
+            }`}
+          >
+            <QrCode className="w-4 h-4 text-[#C77D83]" />
+            <span>{t.nav.verify}</span>
+          </Link>
         </nav>
 
         {/* Right: Language Toggle, Login / Profile CTA, Mobile Hamburger */}
@@ -314,7 +315,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer: Home + All 6 Features with Icons & Descriptions */}
+      {/* Mobile Drawer: Home, Brand QR + 5 Explore Features with Icons & Descriptions */}
       {mobileOpen && (
         <div className="md:hidden border-t border-[#F0D8D6] bg-[#FFF9F7] px-4 py-4 space-y-2 max-h-[80vh] overflow-y-auto animate-fade-up">
           <Link
@@ -329,6 +330,34 @@ export function Navbar() {
           >
             <ShieldCheck className="w-5 h-5 text-[#C77D83] shrink-0" />
             <span>{t.nav.home}</span>
+          </Link>
+
+          <Link
+            href="/verify"
+            onClick={() => handleNavClick("/verify")}
+            className={`flex items-start gap-3 min-h-[56px] p-3.5 rounded-2xl border transition-colors ${
+              isBrandQrActive
+                ? "bg-[#F8E8E6] border-[#DFA6A5]"
+                : "bg-white border-[#F0D8D6] hover:bg-[#F8E8E6]/60"
+            }`}
+          >
+            <span
+              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                isBrandQrActive ? "bg-[#DFA6A5] text-white" : "bg-[#F8E8E6] text-[#C77D83]"
+              }`}
+            >
+              <QrCode className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <div
+                className={`text-sm font-bold ${
+                  isBrandQrActive ? "text-[#C77D83]" : "text-[#292323]"
+                }`}
+              >
+                {t.nav.verify}
+              </div>
+              <p className="text-xs text-[#8C7777] leading-snug mt-0.5">{t.nav.verifyDesc}</p>
+            </div>
           </Link>
 
           <div className="pt-1 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#8C7777] px-1">

@@ -58,7 +58,25 @@ export const authOptions: NextAuthOptions = {
     strategy: "jwt",
     maxAge: 60 * 60 * 24 * 7,
   },
-  secret: process.env.NEXTAUTH_SECRET || "glowsure-dev-nextauth-secret-change-in-prod",
+  secret: (() => {
+    const configured = process.env.NEXTAUTH_SECRET?.trim();
+    if (configured) return configured;
+
+    if (
+      process.env.NODE_ENV === "production" &&
+      process.env.NEXT_PHASE !== "phase-production-build"
+    ) {
+      throw new Error(
+        "NEXTAUTH_SECRET environment variable is required in production."
+      );
+    }
+
+    const g = globalThis as { __glowsureDevAuthSecret?: string };
+    if (!g.__glowsureDevAuthSecret) {
+      g.__glowsureDevAuthSecret = globalThis.crypto.randomUUID();
+    }
+    return g.__glowsureDevAuthSecret;
+  })(),
   pages: {
     signIn: "/dashboard",
   },

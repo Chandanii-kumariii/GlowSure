@@ -23,6 +23,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       const saved = window.localStorage.getItem("glowsure_locale");
       if (saved === "hi" || saved === "en") {
         setLocaleState(saved);
+        document.documentElement.lang = saved;
       }
     } catch {
       // ignore
@@ -31,6 +32,9 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   function setLocale(next: Locale) {
     setLocaleState(next);
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = next;
+    }
     try {
       window.localStorage.setItem("glowsure_locale", next);
     } catch {
