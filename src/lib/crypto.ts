@@ -7,7 +7,7 @@ const DEFAULT_DEV_SESSION_SECRET = "glowsure-dev-session-secret-india-trust-laye
 // Crockford Base32 alphabet (excludes I, L, O, U to avoid human misreads on cosmetic cartons)
 const BASE32_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
-function getHmacSecret(): string {
+export function getHmacSecret(): string {
   return process.env.GLOWSURE_HMAC_SECRET || DEFAULT_DEV_HMAC_SECRET;
 }
 

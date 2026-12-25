@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { signIn, signOut, useSession } from "next-auth/react";
+import { useI18n } from "@/components/I18nProvider";
 import {
   BarChart,
   Bar,
@@ -133,6 +134,7 @@ interface PortalData {
 }
 
 export default function BrandDashboardPage() {
+  const { t } = useI18n();
   const { data: session, status: sessionStatus } = useSession();
   const [portalData, setPortalData] = useState<PortalData | null>(null);
   const [loadingPortal, setLoadingPortal] = useState(false);
@@ -140,6 +142,12 @@ export default function BrandDashboardPage() {
 
   // Auth mode: login vs signup
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
+  const [loginMethod, setLoginMethod] = useState<"otp" | "password">("otp");
+  const [otpStep, setOtpStep] = useState<"email" | "verify">("email");
+  const [otpCode, setOtpCode] = useState("");
+  const [otpStatusMsg, setOtpStatusMsg] = useState<string | null>(null);
+  const [sendingOtp, setSendingOtp] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -246,6 +254,14 @@ export default function BrandDashboardPage() {
     }
   }, [session?.user, loadPortal]);
 
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendCooldown]);
+
   async function doLogin(targetEmail: string, targetPassword: string) {
     setLoggingIn(true);
     setLoginError(null);
@@ -260,11 +276,56 @@ export default function BrandDashboardPage() {
     }
   }
 
+  async function handleRequestOtp(targetEmail: string) {
+    const cleanEmail = targetEmail.trim().toLowerCase();
+    if (!cleanEmail) return;
+    setSendingOtp(true);
+    setLoginError(null);
+    setOtpStatusMsg(null);
+    try {
+      const res = await fetch("/api/auth/otp/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleanEmail }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setLoginError(data.error || t.brandAuth.otpRequestError);
+        return;
+      }
+      setEmail(cleanEmail);
+      setOtpStep("verify");
+      setOtpCode("");
+      setOtpStatusMsg(data.message || t.brandAuth.otpSentHint);
+      setResendCooldown(30);
+    } catch {
+      setLoginError(t.brandAuth.otpRequestError);
+    } finally {
+      setSendingOtp(false);
+    }
+  }
+
+  async function handleVerifyOtpLogin(e: React.FormEvent) {
+    e.preventDefault();
+    setLoggingIn(true);
+    setLoginError(null);
+    const res = await signIn("email-otp", {
+      email: email.trim().toLowerCase(),
+      otp: otpCode.trim(),
+      redirect: false,
+    });
+    setLoggingIn(false);
+    if (res?.error) {
+      setLoginError(t.brandAuth.invalidOtpError);
+    }
+  }
+
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
     setLoggingIn(true);
     setLoginError(null);
     setSignupMsg(null);
+    setOtpStatusMsg(null);
     try {
       const res = await fetch("/api/auth/signup", {
         method: "POST",
@@ -284,10 +345,14 @@ export default function BrandDashboardPage() {
       if (!res.ok) {
         setLoginError(data.error || "Signup failed");
       } else {
-        setSignupMsg(
-          `Brand "${data.brand.name}" registered (status: PENDING admin approval). Signing you in...`
-        );
-        await doLogin(suEmail, suPassword);
+        const cleanEmail = suEmail.trim().toLowerCase();
+        setEmail(cleanEmail);
+        setAuthMode("login");
+        setLoginMethod("otp");
+        setOtpStep("verify");
+        setOtpCode("");
+        setResendCooldown(30);
+        setSignupMsg(`${data.brand.name} ${t.brandAuth.signupOtpNotice}`);
       }
     } finally {
       setLoggingIn(false);
@@ -458,10 +523,10 @@ export default function BrandDashboardPage() {
                 <Building2 className="w-6 h-6" />
               </div>
               <h1 className="font-editorial text-2xl font-semibold text-[#292323]">
-                Brand Dashboard
+                {t.brandAuth.title}
               </h1>
               <p className="text-xs text-[#8C7777]">
-                Manage skincare SKUs, mint 12-char Base32 QR batches, export CSV/PDF sheets, and view city scan analytics.
+                {t.brandAuth.subtitle}
               </p>
             </div>
 
@@ -476,7 +541,7 @@ export default function BrandDashboardPage() {
                   authMode === "login" ? "bg-[#DFA6A5] text-white" : "text-[#8C7777]"
                 }`}
               >
-                Sign In
+                {t.brandAuth.signInTab}
               </button>
               <button
                 type="button"
@@ -488,7 +553,7 @@ export default function BrandDashboardPage() {
                   authMode === "signup" ? "bg-[#DFA6A5] text-white" : "text-[#8C7777]"
                 }`}
               >
-                Register New Brand
+                {t.brandAuth.registerTab}
               </button>
             </div>
 
@@ -502,40 +567,166 @@ export default function BrandDashboardPage() {
               {signupMsg}
             </div>
           )}
+          {otpStatusMsg && authMode === "login" && loginMethod === "otp" && (
+            <div className="rounded-xl bg-[#F8E8E6] border border-[#DFA6A5] px-3.5 py-2.5 text-xs text-[#292323]">
+              {otpStatusMsg}
+            </div>
+          )}
 
           {authMode === "login" ? (
             <>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  doLogin(email, password);
-                }}
-                className="space-y-3.5"
-              >
-                <div>
-                  <Label>Brand Compliance Email</Label>
-                  <Input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="compliance@vedabotanics.in"
-                  />
-                </div>
-                <div>
-                  <Label>Password</Label>
-                  <Input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••••"
-                  />
-                </div>
-                <Button type="submit" disabled={loggingIn} className="w-full">
-                  {loggingIn ? "Signing in..." : "Sign In"}
-                </Button>
-              </form>
+              <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#FFF9F7] border border-[#F0D8D6]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginMethod("otp");
+                    setLoginError(null);
+                  }}
+                  className={`min-h-[44px] py-2 px-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    loginMethod === "otp"
+                      ? "bg-[#C77D83] text-white shadow-xs"
+                      : "text-[#8C7777] hover:text-[#292323]"
+                  }`}
+                >
+                  {t.brandAuth.otpTab}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginMethod("password");
+                    setLoginError(null);
+                  }}
+                  className={`min-h-[44px] py-2 px-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    loginMethod === "password"
+                      ? "bg-[#C77D83] text-white shadow-xs"
+                      : "text-[#8C7777] hover:text-[#292323]"
+                  }`}
+                >
+                  {t.brandAuth.passwordTab}
+                </button>
+              </div>
+
+              {loginMethod === "otp" ? (
+                otpStep === "email" ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      handleRequestOtp(email);
+                    }}
+                    className="space-y-3.5"
+                  >
+                    <div>
+                      <Label htmlFor="otp-email-input">{t.brandAuth.emailLabel}</Label>
+                      <Input
+                        id="otp-email-input"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="compliance@vedabotanics.in"
+                      />
+                    </div>
+                    <Button
+                      type="submit"
+                      disabled={sendingOtp}
+                      className="w-full min-h-[44px]"
+                    >
+                      {sendingOtp ? t.brandAuth.sendingOtpBtn : t.brandAuth.sendOtpBtn}
+                    </Button>
+                  </form>
+                ) : (
+                  <form onSubmit={handleVerifyOtpLogin} className="space-y-3.5">
+                    <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FFF9F7] border border-[#F0D8D6] px-3.5 py-2.5 text-xs">
+                      <span className="truncate font-medium text-[#292323]">{email}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOtpStep("email");
+                          setOtpCode("");
+                          setLoginError(null);
+                          setOtpStatusMsg(null);
+                        }}
+                        className="shrink-0 font-semibold text-[#C77D83] hover:underline cursor-pointer min-h-[32px]"
+                      >
+                        {t.brandAuth.changeEmailBtn}
+                      </button>
+                    </div>
+                    <div>
+                      <Label htmlFor="otp-code-input">{t.brandAuth.otpLabel}</Label>
+                      <Input
+                        id="otp-code-input"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        pattern="[0-9]*"
+                        maxLength={6}
+                        required
+                        value={otpCode}
+                        onChange={(e) =>
+                          setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                        }
+                        placeholder="123456"
+                        className="text-center text-lg font-mono tracking-[0.35em]"
+                      />
+                      <p className="mt-1.5 text-[11px] text-[#8C7777]">
+                        {t.brandAuth.otpSentHint}
+                      </p>
+                    </div>
+                    <Button
+                      type="submit"
+                      disabled={loggingIn || otpCode.trim().length !== 6}
+                      className="w-full min-h-[44px]"
+                    >
+                      {loggingIn ? t.brandAuth.verifyingBtn : t.brandAuth.verifyLoginBtn}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={sendingOtp || resendCooldown > 0}
+                      onClick={() => handleRequestOtp(email)}
+                      className="w-full min-h-[44px] text-xs"
+                    >
+                      {sendingOtp
+                        ? t.brandAuth.sendingOtpBtn
+                        : resendCooldown > 0
+                          ? `${t.brandAuth.resendInPrefix} ${resendCooldown}s`
+                          : t.brandAuth.resendOtpBtn}
+                    </Button>
+                  </form>
+                )
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    doLogin(email, password);
+                  }}
+                  className="space-y-3.5"
+                >
+                  <div>
+                    <Label>{t.brandAuth.emailLabel}</Label>
+                    <Input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="compliance@vedabotanics.in"
+                    />
+                  </div>
+                  <div>
+                    <Label>{t.brandAuth.passwordLabel}</Label>
+                    <Input
+                      type="password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••••••"
+                    />
+                  </div>
+                  <Button type="submit" disabled={loggingIn} className="w-full min-h-[44px]">
+                    {loggingIn ? "Signing in..." : t.brandAuth.signInTab}
+                  </Button>
+                </form>
+              )}
 
               <Button
                 type="button"

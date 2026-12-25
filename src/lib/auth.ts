@@ -4,6 +4,8 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { prisma } from "./prisma";
 import { verifyPassword } from "./crypto";
+import { verifyEmailOtpWithStore } from "./email-otp";
+import { prismaEmailOtpStore } from "./email-otp-prisma";
 import type { AppUserRole } from "@/types/next-auth";
 
 const providers: NextAuthOptions["providers"] = [
@@ -38,6 +40,37 @@ const providers: NextAuthOptions["providers"] = [
         role: user.role as AppUserRole,
         brandId: user.brandId,
         brandName: user.brand?.name ?? null,
+      };
+    },
+  }),
+  CredentialsProvider({
+    id: "email-otp",
+    name: "Brand Email OTP",
+    credentials: {
+      email: { label: "Email", type: "email" },
+      otp: { label: "6-digit OTP", type: "text" },
+    },
+    async authorize(credentials) {
+      const email = credentials?.email?.trim().toLowerCase();
+      const otp = credentials?.otp?.trim();
+      if (!email || !otp) return null;
+
+      const verifiedUser = await verifyEmailOtpWithStore(
+        prismaEmailOtpStore,
+        email,
+        otp
+      );
+      if (!verifiedUser) {
+        return null;
+      }
+
+      return {
+        id: verifiedUser.id,
+        email: verifiedUser.email,
+        name: verifiedUser.name,
+        role: verifiedUser.role as AppUserRole,
+        brandId: verifiedUser.brandId,
+        brandName: verifiedUser.brandName,
       };
     },
   }),

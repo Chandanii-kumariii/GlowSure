@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/crypto";
+import { requestEmailOtpWithStore } from "@/lib/email-otp";
+import { prismaEmailOtpStore } from "@/lib/email-otp-prisma";
 
 const signupSchema = z.object({
   brandName: z.string().min(2, "Brand name is required").max(120),
@@ -74,9 +76,23 @@ export async function POST(request: NextRequest) {
       },
     });
 
+    let otpSent = false;
+    try {
+      const otpResult = await requestEmailOtpWithStore(
+        prismaEmailOtpStore,
+        email,
+        undefined,
+        { purpose: "signup" }
+      );
+      otpSent = otpResult.sent;
+    } catch (otpError) {
+      console.error("Post-signup OTP email error:", otpError);
+    }
+
     return NextResponse.json(
       {
         ok: true,
+        otpSent,
         brand: {
           id: brand.id,
           name: brand.name,

@@ -143,6 +143,32 @@ export const TRANSLATIONS = {
       communityBanner:
         "All public listings below are 'reported by community' and are not proven legal facts. Moderators review every case before it affects seller scores.",
     },
+    brandAuth: {
+      title: "Brand Dashboard",
+      subtitle:
+        "Manage skincare SKUs, mint 12-char Base32 QR batches, export CSV/PDF sheets, and view city scan analytics.",
+      signInTab: "Sign In",
+      registerTab: "Register New Brand",
+      otpTab: "Login with Email OTP",
+      passwordTab: "Password",
+      emailLabel: "Brand Compliance Email",
+      passwordLabel: "Password",
+      otpLabel: "6-digit OTP",
+      sendOtpBtn: "Send OTP",
+      sendingOtpBtn: "Sending OTP...",
+      verifyLoginBtn: "Verify and login",
+      verifyingBtn: "Verifying...",
+      resendOtpBtn: "Resend OTP",
+      resendInPrefix: "Resend in",
+      changeEmailBtn: "Change email",
+      otpSentHint:
+        "Enter the 6-digit code sent to your email (valid for 10 minutes).",
+      invalidOtpError:
+        "Invalid or expired OTP. After 5 wrong attempts, request a new code.",
+      otpRequestError: "Could not send OTP right now. Please try again.",
+      signupOtpNotice:
+        "registered (status: PENDING admin approval). Enter the 6-digit OTP sent to your email to verify your email and sign in.",
+    },
   },
   hi: {
     brandTagline: "ग्राहक स्किनकेयर जांच",
@@ -285,6 +311,32 @@ export const TRANSLATIONS = {
       submitBtn: "रिपोर्ट सबमिट करें",
       communityBanner:
         "नीचे दी गई सभी रिपोर्ट्स 'कम्युनिटी द्वारा रिपोर्ट की गई' (Reported by community) हैं और इन्हें अंतिम प्रमाण न मानें। मॉडरेटर हर केस की जांच करते हैं।",
+    },
+    brandAuth: {
+      title: "ब्रांड डैशबोर्ड",
+      subtitle:
+        "स्किनकेयर SKU जोड़ें, 12-अक्षरों के Base32 QR बैच बनाएं, CSV/PDF शीट डाउनलोड करें और शहर-वार स्कैन एनालिटिक्स देखें।",
+      signInTab: "साइन इन",
+      registerTab: "नया ब्रांड रजिस्टर करें",
+      otpTab: "ईमेल OTP से लॉगिन",
+      passwordTab: "पासवर्ड",
+      emailLabel: "ब्रांड अनुपालन ईमेल",
+      passwordLabel: "पासवर्ड",
+      otpLabel: "6-अंकीय OTP",
+      sendOtpBtn: "OTP भेजें",
+      sendingOtpBtn: "OTP भेजा जा रहा है...",
+      verifyLoginBtn: "सत्यापित करें और लॉगिन करें",
+      verifyingBtn: "सत्यापन हो रहा है...",
+      resendOtpBtn: "OTP फिर से भेजें",
+      resendInPrefix: "फिर से भेजें",
+      changeEmailBtn: "ईमेल बदलें",
+      otpSentHint:
+        "अपने ईमेल पर भेजा गया 6-अंकीय कोड दर्ज करें (10 मिनट तक मान्य) ।",
+      invalidOtpError:
+        "अमान्य या एक्सपायर OTP। 5 गलत प्रयासों के बाद नया OTP मंगाएं।",
+      otpRequestError: "अभी OTP नहीं भेजा जा सका। कृपया फिर प्रयास करें।",
+      signupOtpNotice:
+        "रजिस्टर हो गया (स्थिति: एडमिन अनुमोदन लंबित) । ईमेल सत्यापित करने और साइन इन करने के लिए भेजा गया 6-अंकीय OTP दर्ज करें।",
     },
   },
 } as const;
