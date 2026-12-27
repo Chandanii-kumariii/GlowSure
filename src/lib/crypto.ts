@@ -4,15 +4,64 @@ import bcrypt from "bcryptjs";
 const DEFAULT_DEV_HMAC_SECRET = "glowsure-dev-hmac-secret-india-trust-layer-2026";
 const DEFAULT_DEV_SESSION_SECRET = "glowsure-dev-session-secret-india-trust-layer-2026";
 
+const INSECURE_HMAC_PLACEHOLDERS = new Set([
+  DEFAULT_DEV_HMAC_SECRET,
+  "replace-with-32-byte-hmac-secret",
+  "change-me-hmac-secret-in-production",
+  "glowsure-dev-secret",
+]);
+
+const MIN_PRODUCTION_HMAC_SECRET_LENGTH = 16;
+
 // Crockford Base32 alphabet (excludes I, L, O, U to avoid human misreads on cosmetic cartons)
 const BASE32_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
+function isProductionRuntime(): boolean {
+  return (
+    process.env.NODE_ENV === "production" &&
+    process.env.NEXT_PHASE !== "phase-production-build"
+  );
+}
+
+/**
+ * Validates GLOWSURE_HMAC_SECRET for production runtime use.
+ * Rejects missing/blank secrets, known dev placeholders, and overly short values.
+ */
+export function assertValidProductionHmacSecret(rawSecret?: string): string {
+  const trimmed = rawSecret?.trim() || "";
+  if (!trimmed) {
+    throw new Error(
+      "Refusing to run in production: GLOWSURE_HMAC_SECRET environment variable is required."
+    );
+  }
+  if (INSECURE_HMAC_PLACEHOLDERS.has(trimmed)) {
+    throw new Error(
+      "Refusing to run in production: GLOWSURE_HMAC_SECRET is using an insecure placeholder value."
+    );
+  }
+  if (trimmed.length < MIN_PRODUCTION_HMAC_SECRET_LENGTH) {
+    throw new Error(
+      `Refusing to run in production: GLOWSURE_HMAC_SECRET must be at least ${MIN_PRODUCTION_HMAC_SECRET_LENGTH} characters.`
+    );
+  }
+  return trimmed;
+}
+
 export function getHmacSecret(): string {
-  return process.env.GLOWSURE_HMAC_SECRET || DEFAULT_DEV_HMAC_SECRET;
+  const configured = process.env.GLOWSURE_HMAC_SECRET?.trim();
+  if (isProductionRuntime()) {
+    return assertValidProductionHmacSecret(configured);
+  }
+  return configured || DEFAULT_DEV_HMAC_SECRET;
 }
 
 function getSessionSecret(): string {
-  return process.env.GLOWSURE_SESSION_SECRET || DEFAULT_DEV_SESSION_SECRET;
+  const configured = process.env.GLOWSURE_SESSION_SECRET?.trim();
+  if (configured) return configured;
+  if (isProductionRuntime()) {
+    return assertValidProductionHmacSecret(process.env.GLOWSURE_HMAC_SECRET);
+  }
+  return DEFAULT_DEV_SESSION_SECRET;
 }
 
 /**

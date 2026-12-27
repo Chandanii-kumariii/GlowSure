@@ -497,12 +497,18 @@ export default function BrandDashboardPage() {
     reportId: string,
     nextStatus: BrandReport["status"]
   ) {
+    setPortalError(null);
     const res = await fetch(`/api/brand/reports/${reportId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: nextStatus }),
     });
-    if (res.ok) await loadPortal();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setPortalError(data.error || "Unable to update report status.");
+      return;
+    }
+    await loadPortal();
   }
 
   if (sessionStatus === "loading") {
@@ -739,11 +745,14 @@ export default function BrandDashboardPage() {
 
               <div className="border-t border-[#F0D8D6] pt-4 space-y-2">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8C7777]">
-                  Instant Demo Brand Accounts
+                  Sample Brand Emails (Use Email OTP or Seeded Password)
                 </div>
                 <button
                   type="button"
-                  onClick={() => doLogin("compliance@vedabotanics.in", "GlowSureDemo!2026")}
+                  onClick={() => {
+                    setEmail("compliance@vedabotanics.in");
+                    setLoginError(null);
+                  }}
                   className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] hover:bg-[#F8E8E6] transition-colors cursor-pointer"
                 >
                   <div className="text-xs font-semibold text-[#292323]">VedaBotanics Lab (BRAND)</div>
@@ -751,7 +760,10 @@ export default function BrandDashboardPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => doLogin("qa@solisderma.in", "GlowSureDemo!2026")}
+                  onClick={() => {
+                    setEmail("qa@solisderma.in");
+                    setLoginError(null);
+                  }}
                   className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] hover:bg-[#F8E8E6] transition-colors cursor-pointer"
                 >
                   <div className="text-xs font-semibold text-[#292323]">Solis Derma India (BRAND)</div>
@@ -1466,18 +1478,53 @@ export default function BrandDashboardPage() {
                   )}
                 </div>
 
-                <select
-                  value={r.status}
-                  onChange={(e) =>
-                    handleReportStatusChange(r.id, e.target.value as BrandReport["status"])
-                  }
-                  className="min-h-[44px] w-full md:w-auto rounded-xl border border-[#F0D8D6] bg-[#FFF9F7] px-3 py-2 text-base sm:text-xs font-semibold text-[#292323] shrink-0"
-                >
-                  <option value="NEW">NEW</option>
-                  <option value="INVESTIGATING">INVESTIGATING</option>
-                  <option value="CONFIRMED_FAKE">CONFIRMED_FAKE</option>
-                  <option value="DISMISSED">DISMISSED</option>
-                </select>
+                <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
+                  <Badge
+                    variant={
+                      r.status === "CONFIRMED_FAKE"
+                        ? "destructive"
+                        : r.status === "DISMISSED"
+                          ? "secondary"
+                          : "warning"
+                    }
+                  >
+                    {r.status}
+                  </Badge>
+                  {r.status === "NEW" && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleReportStatusChange(r.id, "INVESTIGATING")}
+                      className="min-h-[40px] text-xs"
+                    >
+                      Mark Investigating
+                    </Button>
+                  )}
+                  {(r.status === "NEW" || r.status === "INVESTIGATING") &&
+                    session?.user?.role === "ADMIN" && (
+                      <div className="flex flex-wrap gap-1.5">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => handleReportStatusChange(r.id, "CONFIRMED_FAKE")}
+                          className="text-xs"
+                        >
+                          Confirm Fake
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleReportStatusChange(r.id, "DISMISSED")}
+                          className="text-xs"
+                        >
+                          Dismiss
+                        </Button>
+                      </div>
+                    )}
+                </div>
               </Card>
             ))
           )}

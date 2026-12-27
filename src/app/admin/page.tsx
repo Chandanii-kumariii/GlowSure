@@ -136,7 +136,7 @@ export default function AdminConsolePage() {
   const [supportEmail, setSupportEmail] = useState("");
   const [channels, setChannels] = useState("Nykaa, Tira, Brand D2C");
   const [adminEmail, setAdminEmail] = useState("");
-  const [adminPassword, setAdminPassword] = useState("GlowSureDemo!2026");
+  const [adminPassword, setAdminPassword] = useState("");
   const [creatingBrand, setCreatingBrand] = useState(false);
 
   // Batch rules management state
@@ -839,8 +839,14 @@ export default function AdminConsolePage() {
                           <Input type="email" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} placeholder="qa@brand.in" />
                         </div>
                         <div>
-                          <Label>Initial Brand Password</Label>
-                          <Input type="text" value={adminPassword} onChange={(e) => setAdminPassword(e.target.value)} />
+                          <Label>Initial Brand Password (optional)</Label>
+                          <Input
+                            type="password"
+                            minLength={8}
+                            value={adminPassword}
+                            onChange={(e) => setAdminPassword(e.target.value)}
+                            placeholder="Min 8 chars, or leave blank for Email OTP"
+                          />
                         </div>
                       </div>
                       <Button type="submit" disabled={creatingBrand}>
