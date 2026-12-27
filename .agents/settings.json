@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "read_file(D:/GlowSure/.agents/gsd-core/*)",
+      "read_file(D:/GlowSure/.agents/agents/gsd-*)",
+      "read_file(D:/GlowSure/.agents/skills/gsd-*)",
+      "command(node D:/GlowSure/.agents/hooks/*)"
+    ]
+  }
+}
